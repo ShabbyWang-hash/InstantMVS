@@ -3,7 +3,7 @@
 > _InstantMVS turns **calibrated 6K images** into dense 3D point clouds **in under a second** while maintaining highly competitive geometric accuracy._<br>
 > _You can also export **depth maps** and **normal maps** for each input view._
 
-Training-free multi-view stereo on CUDA · [Quick start](docs/quick-start.md) · [Benchmarks](benchmarks/results.md)
+Training-free multi-view stereo on CUDA · [Quick start](docs/quick-start.md) · [Benchmarks](benchmarks/results.md) · [Citation](#citation)
 
 | ETH3D · Pipes | Mip-NeRF 360 · Kitchen |
 |:---:|:---:|
@@ -72,3 +72,15 @@ Across all six scenes, InstantMVS averaged **0.448 s** per scene, or **0.502 s**
 The RTX 5090 columns show median pipeline times for point clouds. InstantMVS writes to a RAM disk. FlashMVS and WishMVS include disk synchronization. WishMVS reports warm runs.
 
 [Fresh-process times and benchmark settings](benchmarks/mipnerf360.md#timing) · [Per-run data](benchmarks/mipnerf360.csv) · [Credits](NOTICE.md)
+
+## Citation
+
+```bibtex
+@misc{instantmvs2026,
+  author       = {{InstantMVS Contributors}},
+  title        = {{InstantMVS}: Training-Free Multi-View Stereo on {CUDA}},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/ShabbyWang-hash/InstantMVS}
+}
+```
