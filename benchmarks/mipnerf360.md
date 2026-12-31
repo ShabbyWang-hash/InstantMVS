@@ -1,6 +1,31 @@
 # Mip-NeRF 360 point clouds
 
-The [Kitchen animation](../docs/kitchen.webp) shows a toy bulldozer reconstructed from 279 calibrated images. We ran the same two configurations across six [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) scenes. The Kitchen gallery configuration trades coverage for cleaner edges. Both runs used a shared GPU, so we omit timings.
+InstantMVS reconstructed six [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) scenes with one [release configuration](../configs/range98.json). Each scene has 185–311 calibrated images with a 780 px long edge.
+
+## Timing
+
+InstantMVS averaged **0.448 s** per scene for the pipeline and **0.502 s** from process launch to exit. On the four scenes that both projects report at 780 × 520, mean pipeline time was **0.493 s for InstantMVS** and **0.799 s for FlashMVS**. Both projects used a single RTX 5090 and saved point clouds without separate depth maps.
+
+| Scene | Views | InstantMVS pipeline | FlashMVS pipeline | InstantMVS fresh process | FlashMVS fresh process |
+|:---|---:|---:|---:|---:|---:|
+| Garden | 185 | **0.357 s** | — | **0.409 s** | — |
+| Bicycle | 194 | **0.360 s** | — | **0.413 s** | — |
+| Counter | 240 | **0.427 s** | 0.712 s | **0.485 s** | 0.947 s |
+| Kitchen | 279 | **0.486 s** | 0.887 s | **0.541 s** | 1.112 s |
+| Bonsai | 292 | **0.530 s** | 0.825 s | **0.582 s** | 1.055 s |
+| Room | 311 | **0.527 s** | 0.769 s | **0.581 s** | 0.996 s |
+| **Mean, four shared scenes** | | **0.493 s** | 0.799 s | **0.547 s** | 1.027 s |
+| **Mean, all six scenes** | | **0.448 s** | — | **0.502 s** | — |
+
+Each cell gives the median of three runs. Means give each scene equal weight and use unrounded medians. A dash indicates that the cited benchmark does not report that scene.
+
+### What the timers include
+
+- **InstantMVS.** We warmed the file cache and excluded one Garden warm-up. We rotated the scene order over three rounds and started a new solver process for each run. No other compute jobs were active on the GPU. The pipeline timer starts before reading cameras and images and stops after writing the fused PLY to a RAM disk (`/dev/shm`) without `fsync`. The fresh-process timer also includes startup and shutdown. Camera estimation, image resizing, view pairing, evaluation and visualization happen outside both timers.
+- **FlashMVS.** We used the published [`cloud_only` medians](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/timings.json) for the `precision` preset. Its [timing protocol](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/README.md#L40-L51) includes loading the sparse model, selecting views and synchronizing output to disk. The fresh-process column includes Python and CUDA startup. The [FlashMVS homepage](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/README.md#L81-L92) reports a separate run that also saves depth maps.
+- **WishMVS.** The [homepage comparison](../README.md#mip-nerf-360) uses [published medians](https://github.com/weiyixue999/WishMVS/blob/77ecd109cc488742a0f475182fc26c520a0d4a34/benchmarks/data/mipnerf360.csv) from five warm runs per scene on an RTX 4090 at 512 px. [WishMVS](https://github.com/weiyixue999/WishMVS/blob/77ecd109cc488742a0f475182fc26c520a0d4a34/README.md#L34-L51) holds out 15% of sparse tracks and includes disk synchronization.
+
+The [per-run CSV](mipnerf360.csv) contains all 18 timed runs. Every output matched the SHA-256 digest of the corresponding release point cloud in the coverage table below. We used separate reconstruction settings for the [Kitchen animation](../docs/kitchen.webp) and [Garden preview](#garden-preview).
 
 ## Sparse coverage at 1% of depth
 
@@ -19,11 +44,19 @@ We held out 10% of entire COLMAP tracks with [FlashMVS preparation](https://gith
 
 We resized the images, encoded the DPE-MVS inputs as quality-95 JPEGs and selected up to 20 source views per image using shared tracks and triangulation angles. The release column uses [Range98](../configs/range98.json). The gallery uses the same executable with more fine-scale matching and direct fusion. Each candidate needs support from at least five source views and four neighboring pixels. Both columns use the entire output point cloud before rendering.
 
-To reproduce the gallery configuration with an existing [DPE-MVS scene](../docs/quick-start.md), run these commands from the repository root. Choose a new output directory.
+To run the **timed release configuration** on a [prepared scene](../docs/quick-start.md), start in the repository root. The solver prints `internal_seconds` for the pipeline. The launcher prints the full solver process time.
 
 ```bash
 python3 build.py range98 -j 4
 scene=/path/to/prepared/scene
+cat "$scene"/images/*.jpg "$scene"/cams/*_cam.txt "$scene"/pair.txt > /dev/null
+out=$(mktemp -d /dev/shm/instantmvs.XXXXXXXX) || exit 1
+./instantmvs "$scene" --preset range98 -o "$out/release"
+```
+
+For the **Kitchen gallery configuration**, use the same build and prepared inputs with a new output directory.
+
+```bash
 out=gallery-output
 mkdir "$out" && ln -s "$(realpath "$scene")"/{images,cams,pair.txt} "$out/" || exit 1
 ./build/range98 "$out" \

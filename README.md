@@ -37,4 +37,21 @@ Both methods used the same calibrated images and the [official ETH3D evaluator](
 
 System optimizations alone sped up the [original DPE-MVS pipeline](benchmarks/results.md#original-pipeline) **6.06–7.54×** across four ETH3D scenes, with a mean absolute change of **0.08 percentage points** in F1 at 2 cm.
 
-[Same settings on both scenes (~1.1 s)](benchmarks/results.md#6k-reconstruction) · [Reproduce the results](benchmarks/README.md) · [Credits](NOTICE.md)
+[Same settings on both scenes (~1.1 s)](benchmarks/results.md#6k-reconstruction) · [Reproduce the ETH3D results](benchmarks/README.md)
+
+## Mip-NeRF 360
+
+On one RTX 5090, InstantMVS averaged **0.448 s per scene** across six scenes, or **0.502 s** from launch to exit. All 18 runs finished in **under 0.60 s**, including point cloud output.
+
+| Scene | Views | InstantMVS<br>RTX 5090 · 780 px | [FlashMVS](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/README.md#L40-L51)<br>RTX 5090 · 780 px | [WishMVS](https://github.com/weiyixue999/WishMVS/blob/77ecd109cc488742a0f475182fc26c520a0d4a34/README.md#L34-L51)<br>RTX 4090 · 512 px |
+|:---|---:|---:|---:|---:|
+| Garden | 185 | **0.357 s** | — | 0.617 s |
+| Bicycle | 194 | **0.360 s** | — | 0.638 s |
+| Counter | 240 | **0.427 s** | 0.712 s | 0.933 s |
+| Kitchen | 279 | **0.486 s** | 0.887 s | 0.946 s |
+| Bonsai | 292 | **0.530 s** | 0.825 s | 1.467 s |
+| Room | 311 | **0.527 s** | 0.769 s | 1.117 s |
+
+The RTX 5090 columns show median pipeline times for point clouds. InstantMVS writes to a RAM disk. FlashMVS and WishMVS include disk synchronization. WishMVS reports warm runs.
+
+[Fresh-process times and benchmark settings](benchmarks/mipnerf360.md#timing) · [Per-run data](benchmarks/mipnerf360.csv) · [Credits](NOTICE.md)
