@@ -1,6 +1,6 @@
 # InstantMVS
 
-> _InstantMVS turns **6K images** into dense 3D point clouds **in under a second** while maintaining highly competitive geometric accuracy._<br>
+> _InstantMVS turns **calibrated 6K images** into dense 3D point clouds **in under a second** while maintaining highly competitive geometric accuracy._<br>
 > _You can also export **depth maps** and **normal maps** for each input view._
 
 Training-free multi-view stereo on CUDA · [Quick start](docs/quick-start.md) · [Benchmarks](benchmarks/results.md)
