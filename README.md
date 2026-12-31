@@ -1,6 +1,6 @@
 # InstantMVS
 
-On ETH3D Pipes and Meadow, InstantMVS turned **6K images into colored point clouds in under a second per scene** and kept F1 at 2 cm within **two percentage points of DPE-MVS**.
+InstantMVS turns **6K images into dense 3D point clouds in under a second** while maintaining **highly competitive geometric accuracy**.
 
 Training-free multi-view stereo on CUDA · [Quick start](docs/quick-start.md) · [Benchmarks](benchmarks/results.md)
 
