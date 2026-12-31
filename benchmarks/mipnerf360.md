@@ -1,6 +1,6 @@
 # Mip-NeRF 360 point clouds
 
-The [Kitchen animation](../docs/kitchen.webp) shows a toy bulldozer reconstructed from 279 calibrated images. We ran the same two configurations across six [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) scenes. The gallery configuration trades coverage for cleaner edges. Both runs used a shared GPU, so we omit timings.
+The [Kitchen animation](../docs/kitchen.webp) shows a toy bulldozer reconstructed from 279 calibrated images. We ran the same two configurations across six [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) scenes. The Kitchen gallery configuration trades coverage for cleaner edges. Both runs used a shared GPU, so we omit timings.
 
 ## Sparse coverage at 1% of depth
 
@@ -39,3 +39,35 @@ mkdir "$out" && ln -s "$(realpath "$scene")"/{images,cams,pair.txt} "$out/" || e
 ## Rendering
 
 The 360° orbit uses the [published Kitchen tabletop frame and crop](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/tools/render_gallery.cpp#L35-L39). The crop retains 558,322 of the 3,946,894 fused vertices. The renderer draws depth-tested disks, averages nearby colors at similar depths, shades depth boundaries and downsamples from 2× resolution on each axis. Empty pixels retain the background. All camera and crop settings apply only to visualization.
+
+## Garden preview
+
+[Open the full image](../docs/garden.jpg). We used the same Garden view as the [WishMVS example](https://github.com/weiyixue999/WishMVS/tree/77ecd109cc488742a0f475182fc26c520a0d4a34#result). All three panels come from one InstantMVS reconstruction of 185 images at 780 × 506. View 55 in our input order is `DSC08011.JPG`.
+
+- **Point cloud** projects 5,003,339 fused vertices with their stored colors. It uses a depth buffer, a 1.25-pixel radius and 2× supersampling along each axis.
+- **Depth** displays inverse camera Z from the finest pre-fusion plane estimates. We map the 1st to 99th percentiles to the Turbo palette. Warmer colors are closer. Raw depths use the input SfM coordinate scale.
+- **Camera normals** show the orientations of those same planes. RGB encodes X, Y and −Z. The float data retain the original camera axes, with X right, Y down and Z forward.
+
+For this illustration we selected a less restrictive fusion configuration to retain the background. It covered 13,246 of 13,491 disjoint reference points (98.18%) on Garden. This separate run is outside the six-scene table and the timed ETH3D results.
+
+### Reproduce the panels
+
+Use the same prepared inputs and executable as above. The diagnostic dump adds about 2 GiB for this scene. The [preview utility](preview.cpp) reads the input image dimensions, point cloud, camera files and plane dump. It writes three PNGs plus row-major float32 depth and XYZ normal arrays under `preview/00000055/`.
+
+```bash
+scene=/path/to/prepared/garden
+out=garden-output
+mkdir "$out" && ln -s "$(realpath "$scene")"/{images,cams,pair.txt} "$out/" || exit 1
+./build/range98 "$out" \
+  --orient 1 --motion-prior .7 --writer 2 --geometry .04 --levels 0,1,2,3,4 \
+  --patch 5 --fine-search 2 --models 40 --hold --model-cost .07 --visibility .18 \
+  --local 3 --calibrate 2 --envelope 1.5 --clearance .08 --anchor 2 --anchor-level 2 \
+  --anchor-pack --anchor-space 3 --weak-trials 32 --weak-patches 4 --anchor-bias .05 \
+  --transfer 1 --tiles 2 --tile-level 1 --tile-size 18 --tile-check 1 --polish 2 \
+  --resolve-range 1 --direct --correct --ownership 2 --min-views 2 --depth-gate .004 \
+  --pixel-gate 1.5 --coherence 2 --similar .005 --normal-gate .60 --dump "$out/maps"
+g++ -O3 -std=c++17 -I. benchmarks/preview.cpp $(pkg-config --cflags --libs opencv4) -o preview
+./preview "$out" 55
+```
+
+For a run that used the solver's `--gauge` option, also pass `--gauge` to the preview utility to restore the original depth scale.

@@ -7,3 +7,5 @@ The Meadow, Pipes and Terrace illustrations are projections of point clouds reco
 [FlashMVS](https://github.com/mixcafer/FlashMVS) and [WishMVS](https://github.com/weiyixue999/WishMVS) are related projects. We tested InstantMVS and DPE-MVS locally and quote the separate FlashMVS benchmark with attribution. Image sizes, input formats, hardware, evaluation sets and timing boundaries differ across the projects.
 
 The Kitchen animation shows an InstantMVS point cloud reconstructed from [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) by Barron et al. The tabletop coordinate frame and crop follow the [FlashMVS gallery](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/tools/render_gallery.cpp#L35-L39). We also used the FlashMVS track split and distance metric for the six-scene study.
+
+The Garden comparison uses our reconstruction of [Mip-NeRF 360](https://jonbarron.info/mipnerf360/). The viewpoint and three-panel presentation follow the [WishMVS example](https://github.com/weiyixue999/WishMVS/tree/77ecd109cc488742a0f475182fc26c520a0d4a34#result).
