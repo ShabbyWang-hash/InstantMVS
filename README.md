@@ -39,9 +39,24 @@ System optimizations alone sped up the [original DPE-MVS pipeline](benchmarks/re
 
 [Same settings on both scenes (~1.1 s)](benchmarks/results.md#6k-reconstruction) · [Reproduce the ETH3D results](benchmarks/README.md)
 
-## Mip-NeRF 360
+## Speed and accuracy comparisons
 
-On one RTX 5090, InstantMVS averaged **0.448 s per scene** across six scenes, or **0.502 s** from launch to exit. All 18 runs finished in **under 0.60 s**, including point cloud output.
+*Results as of 31 December 2026, 05:25:09 UTC*
+
+### ETH3D · 6K point cloud accuracy
+
+**InstantMVS scored the highest F1 at 2 cm on both scenes** in our comparison with FlashMVS and WishMVS. We scored all three methods locally with the official ETH3D evaluator and the same laser scans.
+
+| Scene | Native input | InstantMVS | FlashMVS | WishMVS |
+|:---|---:|---:|---:|---:|
+| Pipes | 14 images · 6220 × 4141 | **92.29%** | 59.17% | 43.85% |
+| Meadow | 15 images · 6201 × 4135 | **82.30%** | 63.01% | 46.17% |
+
+For each scene we report the best sub-second InstantMVS result, the best of three FlashMVS fusion settings and the WishMVS result with default matching and fusion. [All settings and scores](benchmarks/results.md#native-6k-comparison)
+
+### Mip-NeRF 360
+
+InstantMVS had the lowest reported time on each of the six scenes below. On the four scenes that both projects tested at 780 × 520 on an RTX 5090, InstantMVS averaged **0.493 s** per scene and FlashMVS averaged **0.799 s**.
 
 | Scene | Views | InstantMVS<br>RTX 5090 · 780 px | [FlashMVS](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/README.md#L40-L51)<br>RTX 5090 · 780 px | [WishMVS](https://github.com/weiyixue999/WishMVS/blob/77ecd109cc488742a0f475182fc26c520a0d4a34/README.md#L34-L51)<br>RTX 4090 · 512 px |
 |:---|---:|---:|---:|---:|
@@ -51,6 +66,8 @@ On one RTX 5090, InstantMVS averaged **0.448 s per scene** across six scenes, or
 | Kitchen | 279 | **0.486 s** | 0.887 s | 0.946 s |
 | Bonsai | 292 | **0.530 s** | 0.825 s | 1.467 s |
 | Room | 311 | **0.527 s** | 0.769 s | 1.117 s |
+
+Across all six scenes, InstantMVS averaged **0.448 s** per scene, or **0.502 s** from launch to exit. All 18 runs finished in **under 0.60 s**.
 
 The RTX 5090 columns show median pipeline times for point clouds. InstantMVS writes to a RAM disk. FlashMVS and WishMVS include disk synchronization. WishMVS reports warm runs.
 

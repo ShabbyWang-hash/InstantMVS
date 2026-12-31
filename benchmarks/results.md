@@ -112,6 +112,60 @@ F1 at 2 cm. Baseline values are medians. The views show how much of the building
 | ![DPE-MVS Terrace camera 4](../docs/terrace-upstream-4.jpg) | ![Compact43 Terrace camera 4](../docs/terrace-compact43-4.jpg) |
 | ![DPE-MVS Terrace camera 18](../docs/terrace-upstream-18.jpg) | ![Compact43 Terrace camera 18](../docs/terrace-compact43-18.jpg) |
 
+## Native 6K comparison
+
+*Local results as of 31 December 2026, 05:25:09 UTC · One RTX 5090 · ETH3D training scenes*
+
+We evaluated the three projects on the same 14 undistorted Pipes views (6220 × 4141) and 15 Meadow views (6201 × 4135). All used the supplied ETH3D calibration at native input resolution. We checked the camera intrinsics and poses across the two input formats. Each method uses its own view selection and multiscale processing.
+
+| Method and settings | Pipes F1 @ 2 cm | Meadow F1 @ 2 cm | Mean |
+|:---|---:|---:|---:|
+| InstantMVS, sub-second | 92.29% | 82.30% | 87.30% |
+| InstantMVS, shared settings | 90.35% | 81.96% | 86.16% |
+| FlashMVS, precision | 57.81% | 63.01% | 60.41% |
+| FlashMVS, precision with fixed thresholds | 59.17% | 61.33% | 60.25% |
+| FlashMVS, precision with 5 mm cap | 57.79% | 62.38% | 60.09% |
+| WishMVS, default matching and fusion | 43.85% | 46.17% | 45.01% |
+
+The [per-run CSV](eth3d-6k.csv) gives accuracy and completeness at 2 cm, F1 at 1, 2 and 5 cm, vertex counts and SHA-256 hashes. Scores in the CSV are fractions. All runs used the same [official evaluator](https://github.com/ETH3D/multi-view-evaluation/tree/0daa4f4de036d47d37a6ba054c51fd66642ef896) and original scan alignment. We scored the full fused clouds without cropping or additional registration. Means use unrounded scene scores.
+
+- **InstantMVS** uses the two [selected sub-second trials](#sub-second-search) from [trials.json](trials.json). The shared configuration uses `range98` on both scenes. It also scored higher on both scenes than every FlashMVS and WishMVS configuration in this table.
+- **[FlashMVS](https://github.com/mixcafer/FlashMVS/tree/1883a6ac019c8d736dee3cbe289f01d10b48b110)** uses `--preset precision --max-size 0`. We tested the default adaptive thresholds, `--fixed-tolerance` and `--max-depth-diff 0.005` separately. The homepage takes the highest F1 on each scene.
+- **[WishMVS](https://github.com/weiyixue999/WishMVS/tree/77ecd109cc488742a0f475182fc26c520a0d4a34)** uses the original image width with default matching, recovery and fusion. We exported the PLY directly from the solver without writing individual depth or normal maps.
+
+The FlashMVS and WishMVS scores above come from our local runs. The ranking covers these two training scenes and the configurations shown. The Mip-NeRF 360 [speed comparison](mipnerf360.md#timing) uses different data and image sizes.
+
+<details>
+<summary>Reproduce the FlashMVS and WishMVS runs</summary>
+
+Use the linked revisions above. Convert each ETH3D `dslr_calibration_undistorted` text model to COLMAP binary with `pycolmap.Reconstruction(...).write_binary(...)` and use the original `images/` directory. We used PyCOLMAP 4.1.1 and CUDA 12.8. InstantMVS used its [DPE-MVS input conversion](README.md#running-a-preset), which re-encodes the photographs.
+
+For FlashMVS, run `python -m flashmvs --model "$model" --images "$images" --out "$out" --preset precision --max-size 0`. Repeat with each additional flag above in a fresh output directory.
+
+For WishMVS, set `--width 6220` for Pipes and `--width 6201` for Meadow. Our compiler hid the `wishmvs_run` entry point, so we added `__attribute__((visibility("default")))` to its C declaration for Python access. The reconstruction code was unchanged. After building, the following Python calls reproduce the point cloud export with the WishMVS `src` directory on `PYTHONPATH`.
+
+```python
+from pathlib import Path
+from wishmvs import backend
+from wishmvs.config import Settings
+from wishmvs.formats import save_cloud
+from wishmvs.scene import prepare
+
+def export_cloud(images, model, out, width):
+    cfg = Settings(images=Path(images), sparse=Path(model), out=Path(out), width=width)
+    lib = backend.load()
+    backend.initialize(lib, cfg.device)
+    scene = prepare(cfg, native=lib)
+    buffers = backend.allocate(cfg, *scene.photos.shape[:3])
+    count = backend.solve(lib, cfg, scene, buffers, lambda first, count: None)
+    cfg.out.mkdir(parents=True, exist_ok=False)
+    save_cloud(cfg.out, buffers.points[:count])
+```
+
+Score each `fused.ply` with the [same ETH3D command](README.md#running-a-preset), using the corresponding scene's `dslr_scan_eval/scan_alignment.mlp`.
+
+</details>
+
 ## Published results on overlapping scenes
 
 These are **different input resolutions**. FlashMVS reports 780 × 520, while InstantMVS uses 6201 × 4135 or 6220 × 4141 inputs and multiscale processing. The table gives context for point-cloud quality only. The two projects used different preparation and timing procedures.
