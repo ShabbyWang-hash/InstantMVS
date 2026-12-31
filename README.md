@@ -43,7 +43,7 @@ We used the same configuration for both scenes and scored the point clouds with 
 | Pipes | 1,030.39 s | **1.036 s** | **994×** | 90.29% → 90.35% |
 | Meadow | 1,520.79 s | **1.122 s** | **1,355×** | 83.35% → 81.96% |
 
-## 3. Accelerating the original DPE-MVS pipeline
+## 3. Accelerating the original DPE-MVS pipeline in System Level.
 
 InstantMVS runs the [original DPE-MVS pipeline](https://github.com/M3phist0/DPE-MVS) **6.06–7.54× faster**. Across four ETH3D scenes, the mean absolute difference in F1 at 2 cm was **0.08 percentage points**.
 
