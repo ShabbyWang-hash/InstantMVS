@@ -2,16 +2,11 @@
 #include "horizon.h"
 #include "gauge.h"
 #include "trajectory.h"
-#include "axial.h"
 #include "../output/prepare.cuh"
 #include <fstream>
 #include <sstream>
 #include <limits>
 namespace idpe::adaptive {
-#ifdef IDPE_ANCHOR_OBSERVER
-void observeAnchors(Geometry,Tiles,Field,Field,Settings,int,const std::string&);
-static std::string observationDirectory;
-#endif
 namespace {
 Settings parse(int n,char** argv,std::string& dump) {
     Settings s;
@@ -38,13 +33,8 @@ Settings parse(int n,char** argv,std::string& dump) {
         else if(opt=="--tensor-views")s.tensorViews=std::stoi(next());
         else if(opt=="--tensor-patches")s.tensorPatches=std::stoi(next());
         else if(opt=="--tensor-rounds")s.tensorRounds=std::stoi(next());
-        else if(opt=="--tensor-order")s.tensorOrder=std::stoi(next());
-        else if(opt=="--tensor-finalists")s.tensorFinalists=std::stoi(next());
         else if(opt=="--tensor-margin")s.tensorMargin=std::stof(next());
         else if(opt=="--shared")s.sharedMode=std::stoi(next());
-        else if(opt=="--shared-luma")s.sharedLuma=std::stoi(next());
-        else if(opt=="--shared-anchors")s.sharedAnchors=std::stoi(next());
-        else if(opt=="--shared-layout")s.sharedLayout=std::stoi(next());
         else if(opt=="--shared-level")s.sharedLevel=std::stoi(next());
         else if(opt=="--shared-planes")s.sharedPlanes=std::stoi(next());
         else if(opt=="--shared-views")s.sharedViews=std::stoi(next());
@@ -78,27 +68,14 @@ Settings parse(int n,char** argv,std::string& dump) {
         else if(opt=="--float-images")s.floatImages=true;
         else if(opt=="--samples")s.samples=std::stoi(next());
         else if(opt=="--gauge")s.gauge=true;
-        else if(opt=="--normal-prior")s.normalPrior=std::stof(next());
-        else if(opt=="--mode-seeds")s.modeSeeds=std::stoi(next());
-        else if(opt=="--normal-shape")s.normalShape=std::stoi(next());
-        else if(opt=="--normal-models")s.normalModels=std::stof(next());
-        else if(opt=="--normal-jitter")s.normalJitter=std::stof(next());
         else if(opt=="--motion-prior")s.motionPrior=std::stof(next());
         else if(opt=="--motion-ridge")s.motionRidge=std::stof(next());
         else if(opt=="--motion-exponent")s.motionExponent=std::stof(next());
         else if(opt=="--orient")s.orient=std::stoi(next());
-        else if(opt=="--contrast-bins")s.contrastBins=std::stoi(next());
-        else if(opt=="--contrast-level")s.contrastLevel=std::stoi(next());
-        else if(opt=="--contrast-warp")s.contrastWarp=true;
-        else if(opt=="--contrast-min")s.contrastMin=std::stof(next());
-        else if(opt=="--contrast-gain")s.contrastGain=std::stof(next());
-        else if(opt=="--contrast-cost")s.contrastCost=std::stof(next());
         else if(opt=="--sweep")s.sweep=std::stoi(next());
         else if(opt=="--smooth")s.smooth=std::stof(next());
         else if(opt=="--sources")s.sources=std::stoi(next());
         else if(opt=="--patch")s.patch=std::stoi(next());
-        else if(opt=="--anchor-fit")s.anchorFit=std::stoi(next());
-        else if(opt=="--anchor-foot")s.anchorFoot=std::stoi(next());
         else if(opt=="--anchor-pack")s.anchorPack=true;
         else if(opt=="--anchor")s.anchor=std::stoi(next());
         else if(opt=="--anchor-level")s.anchorLevel=std::stoi(next());
@@ -197,12 +174,6 @@ Settings parse(int n,char** argv,std::string& dump) {
         else if(opt=="--local-level")s.localLevel=std::stoi(next());
         else if(opt=="--local-radius")s.localRadius=std::stoi(next());
         else if(opt=="--local-width")s.localWidth=std::stof(next());
-        else if(opt=="--challenge")s.challenge=std::stoi(next());
-        else if(opt=="--challenge-step")s.challengeStep=std::stoi(next());
-        else if(opt=="--challenge-margin")s.challengeMargin=std::stof(next());
-        else if(opt=="--challenge-band")s.challengeBand=std::stof(next());
-        else if(opt=="--peak-wide")s.peakWide=std::stoi(next());
-        else if(opt=="--peak-beta")s.peakBeta=std::stof(next());
         else if(opt=="--peaks")s.peaks=std::stoi(next());
         else if(opt=="--peak-views")s.peakViews=std::stoi(next());
         else if(opt=="--peak-step")s.peakStep=std::stoi(next());
@@ -212,8 +183,6 @@ Settings parse(int n,char** argv,std::string& dump) {
         else if(opt=="--peak-pitch")s.peakPitch=std::stof(next());
         else if(opt=="--peak-prior")s.peakPrior=std::stof(next());
         else if(opt=="--peak-band")s.peakBand=std::stof(next());
-        else if(opt=="--optics")s.optics=std::stoi(next());
-        else if(opt=="--length-prior")s.lengthPrior=std::stof(next());
         else if(opt=="--network")s.network=std::stof(next());
         else if(opt=="--network-prior")s.networkPrior=std::stof(next());
         else if(opt=="--calibrate")s.calibrate=std::stoi(next());
@@ -236,18 +205,6 @@ Settings parse(int n,char** argv,std::string& dump) {
         else if(opt=="--atlas-prior")s.atlasPrior=std::stof(next());
         else if(opt=="--atlas-gate")s.atlasGate=std::stof(next());
         else if(opt=="--atlas-amount")s.atlasAmount=std::stof(next());
-        else if(opt=="--surface-evidence")s.surfaceEvidence=std::stoi(next());
-        else if(opt=="--surface-weight")s.surfaceWeight=std::stof(next());
-        else if(opt=="--surface-candidates")s.surfaceCandidates=std::stoi(next());
-        else if(opt=="--band")s.band=std::stoi(next());
-        else if(opt=="--band-scalar")s.bandScalar=true;
-        else if(opt=="--band-views")s.bandViews=std::stoi(next());
-        else if(opt=="--band-min")s.bandMin=std::stoi(next());
-        else if(opt=="--band-policy")s.bandPolicy=std::stoi(next());
-        else if(opt=="--band-peak")s.bandPeak=std::stof(next());
-        else if(opt=="--band-offset")s.bandOffset=std::stof(next());
-        else if(opt=="--band-margin")s.bandMargin=std::stof(next());
-        else if(opt=="--band-floor")s.bandFloor=std::stof(next());
         else if(opt=="--models")s.models=std::stoi(next());
         else if(opt=="--model-level")s.modelLevel=std::stoi(next());
         else if(opt=="--tie-views")s.tieViews=std::stoi(next());
@@ -270,7 +227,6 @@ Settings parse(int n,char** argv,std::string& dump) {
         throw std::runtime_error("invalid DPE initial pass schedule");
     if(s.start<0 || s.start>6 || s.sources<1 || s.sources>8 || s.samples<1 || s.samples>512 ||
        (s.patch!=3 && s.patch!=5 && s.patch!=6) || s.probeRadius<2 || s.probeRadius>60 ||
-       s.anchorFit<0 || s.anchorFit>2 || s.anchorFoot<0 || s.anchorFoot>4 || ((s.anchorFit||s.anchorFoot)&&!s.anchor) ||
        s.anchor<0 || s.anchor>3 || s.anchorLevel<0 || (s.anchor && s.anchorLevel>s.start) ||
        s.anchorSpace<1 || s.anchorSpace>10 || !(s.anchorTol>0 && s.anchorTol<.5f && s.anchorBias>=0 && s.anchorBias<2.f) ||
        s.weakLevel<0 || s.weakTrials<0 || s.weakPatches<0 || s.weakPatches>12 || s.weakRounds<0 ||
@@ -292,25 +248,13 @@ Settings parse(int n,char** argv,std::string& dump) {
        !(s.reliefStep>0 && s.reliefStep<=.05f && s.reliefSize>0 && s.reliefSize<2 && s.reliefMix>=0 && s.reliefMix<=1.5f) ||
        !(s.reliefPrior>=0 && s.reliefPrior<2 && s.reliefCut>=0 && s.reliefCut<1) ||
        s.gridSide<32 || s.gridSide>2048 || !(s.gridPitch>0 && s.gridWidth>0 && s.gridWeight>0) ||
-       (s.contrastBins && s.contrastBins!=128 && s.contrastBins!=256 && s.contrastBins!=512 && s.contrastBins!=1024) ||
-       s.contrastLevel<0 || (s.contrastBins && s.contrastLevel>s.start) ||
-       !(s.contrastMin>=0 && s.contrastMin<=224 && s.contrastGain>=0 && s.contrastGain<=1 &&
-         s.contrastCost>=0 && s.contrastCost<=1) ||
        (s.sweep && (s.core.passes || (s.sweep!=64 && s.sweep!=128 && s.sweep!=256 && s.sweep!=512))) ||
-       !(s.normalPrior>=0 && s.normalPrior<=1 && s.normalModels>=0 && s.normalModels<=1 && s.normalJitter>=0 && s.normalJitter<=.5f) ||
-       s.modeSeeds<0 || s.modeSeeds>s.proposals || (s.modeSeeds && !s.models) ||
-       s.normalShape<0 || s.normalShape>2 || (s.normalPrior>0 && s.orient!=1) || (s.normalModels>0 && !s.models) ||
        !(s.motionPrior>=0 && s.motionPrior<=1 && s.motionRidge>=1e-6f && s.motionRidge<=1 &&
          s.motionExponent>=.05f && s.motionExponent<=1) || (s.motionPrior>0 && s.orient!=1) ||
        (s.gauge && !s.ordered) || s.orient<0 || s.orient>3 || !(s.smooth>0 && s.smooth<=8.f) ||
        s.tensor<0 || s.tensor>3 || s.tensorLevel<0 || (s.tensor && s.tensorLevel>s.start) ||
        s.tensorViews<1 || s.tensorViews>8 || s.tensorPatches<2 || s.tensorPatches>8 ||
-       s.tensorOrder<0 || s.tensorOrder>2 || (s.tensorOrder==2 && s.tensorViews>4) ||
-       s.tensorFinalists<1 || s.tensorFinalists>3 ||
        s.tensorRounds<1 || s.tensorRounds>8 || !(s.tensorMargin>=0 && s.tensorMargin<=1) ||
-       s.sharedLuma<0 || s.sharedLuma>4 || (s.sharedLuma && (s.sharedMode!=3 || (s.sharedLayout!=0 && s.sharedLayout!=2))) ||
-       (s.sharedAnchors!=2 && (s.sharedAnchors!=8 || !s.sharedLuma)) ||
-       s.sharedLayout<0 || s.sharedLayout>3 || (s.sharedLayout>0 && s.sharedMode==0) ||
        s.sharedMode<0 || s.sharedMode>5 || s.sharedLevel<0 || (s.sharedMode && s.sharedLevel>s.start) ||
        s.sharedPlanes<1 || s.sharedPlanes>16 || s.sharedViews<1 || s.sharedViews>8 ||
        s.sharedRounds<1 || s.sharedRounds>8 || !(s.sharedMargin>=-.2f && s.sharedMargin<=1) ||
@@ -338,16 +282,10 @@ Settings parse(int n,char** argv,std::string& dump) {
        s.localRadius<4 || s.localRadius>256 || !(s.localWidth>0) ||
        s.support<0 || s.support>4 || s.supportViews<1 || s.supportViews>s.tieViews ||
        s.supportLevel<0 || (s.support && s.supportLevel>s.start) || !(s.supportScore>0.f) ||
-       s.challenge<0 || s.challenge>4 || (s.challenge && (!s.models || s.support)) ||
-       s.challengeStep<1 || s.challengeStep>8 || !(s.challengeMargin>=0 && s.challengeMargin<1) ||
-       !(s.challengeBand>0 && s.challengeBand<1) ||
-       !(s.peakBeta>=.01f && s.peakBeta<=2) || s.peakWide<3 || s.peakWide>4 ||
-       s.peaks<0 || s.peaks>9 || s.peakViews<1 || s.peakViews>31 || s.peakStep<2 || s.peakStep>16 ||
+       s.peaks<0 || s.peaks>4 || s.peakViews<1 || s.peakViews>31 || s.peakStep<2 || s.peakStep>16 ||
        s.peakSpace<1 || s.peakSpace>4 || s.peakRounds<1 || s.peakRounds>5 || !(s.peakMix>0.f && s.peakMix<=1.5f) ||
        !(s.peakPitch>.1f && s.peakPitch<=4 && s.peakPrior>0 && s.peakPrior<=1 && s.peakBand>.1f && s.peakBand<=64) ||
        !(s.network>=0 && s.network<=1 && s.networkPrior>=.01f && s.networkPrior<=1.e4f) ||
-       s.optics<0 || s.optics>6 || !(s.lengthPrior>=0 && s.lengthPrior<=1e6f) ||
-       (s.optics && (s.calibrate<4 || s.network<=0)) || (s.lengthPrior>0 && s.network<=0) ||
        (s.network>0 && s.calibrate<2) ||
        s.calibrate<0 || s.calibrate>6 || s.calibrateLevel<0 || (s.calibrate && s.calibrate<4 && s.calibrateLevel>s.start) ||
        s.calibrateViews<1 || s.calibrateViews>31 || s.calibrateStride<16 || s.calibrateStride>256 || s.calibrateMin<12 ||
@@ -360,12 +298,6 @@ Settings parse(int n,char** argv,std::string& dump) {
        !(s.histogram>=0 && s.histogram<=4 && s.colorPrior>0 && s.colorPrior<=50 && s.colorGate>=0 && s.colorGate<=1) ||
        !(s.envelope>=0 && s.envelope<=10 && s.clearance>=0 && s.clearance<=50) ||
        (s.clearance>0 && !(s.envelope>0)) ||
-       s.band<0 || s.band>3 || (s.band && (!s.models || s.modelLevel==0 || s.support)) || (s.bandScalar && !s.band) ||
-       s.bandViews<2 || s.bandViews>8 || (s.band && s.bandViews>s.tieViews) ||
-       s.bandMin<2 || s.bandMin>32 || s.bandPolicy<0 || s.bandPolicy>3 ||
-       !(s.bandPeak>=0 && s.bandPeak<=2 && s.bandOffset>0 && s.bandOffset<=64 && s.bandMargin>=0 && s.bandMargin<=2 && s.bandFloor>=-1 && s.bandFloor<=1) ||
-       s.surfaceEvidence<0 || s.surfaceEvidence>3 || (s.surfaceEvidence && !s.models) ||
-       s.surfaceCandidates<2 || s.surfaceCandidates>4 || !(s.surfaceWeight>0 && s.surfaceWeight<=5) ||
        ((s.histogram>0 || s.envelope>0) && !s.models) ||
        !(s.appearance>=0 && s.appearance<=5.f) || s.models<0 || s.models>64 || s.modelLevel<0 || (s.models && s.modelLevel>s.start) ||
        s.tieViews<1 || s.tieViews>8 || s.poolSize<256 || s.poolSize>1048576 ||
@@ -439,8 +371,6 @@ void searchLevel(Geometry g,Geometry parent,FieldData& current,FieldData& next,
     }
     current=std::move(next);
     next=FieldData();
-    if(s.contrastBins && d==s.contrastLevel)
-        proposeContrast(g,choices.update(g,current.get(),0),current.get(),s,time);
     if(s.levels[d] || d>=s.weakLevel)next=FieldData(g.size());
     for(int i=0;i<s.levels[d];i++){
         Tiles t=choices.update(g,current.get(),i);
@@ -453,15 +383,9 @@ void searchLevel(Geometry g,Geometry parent,FieldData& current,FieldData& next,
         classify(g,t,current.get(),next.get(),s);
         std::swap(current,next);
         time.mark("classify",d);
-        if(s.orientationTable)gatherNormals(g,t,current.get(),s,time);
         for(int i=0;i<s.weakRounds;i++){
             bool extended=s.anchor && d>=s.anchorLevel;
-            if(extended){
-                anchorSearch(g,t,current.get(),next.get(),s,i);
-#ifdef IDPE_ANCHOR_OBSERVER
-                observeAnchors(g,t,current.get(),next.get(),s,i,observationDirectory);
-#endif
-            }
+            if(extended)anchorSearch(g,t,current.get(),next.get(),s,i);
             else weak(g,t,current.get(),next.get(),s,i);
             std::swap(current,next);
             time.mark(extended?"anchors":"weak",d);
@@ -488,11 +412,6 @@ int solve(int argc,char** argv){
     Runtime time;
     std::string dump;
     auto s=parse(argc,argv,dump);time.profile=s.profile;
-#ifdef IDPE_ANCHOR_OBSERVER
-    observationDirectory=dump;
-    if(dump.empty() || !s.anchor || !s.ordered || s.start>4 || s.calibrate)
-        throw std::runtime_error("diagnostic requires a dumped ordered anchor solve with fixed cameras");
-#endif
     fs::path root=argv[1];
     if(fs::exists(root/"DPE/DPE.ply"))throw std::runtime_error("output already exists");
     auto scene=loadViews(root);
@@ -520,18 +439,9 @@ int solve(int argc,char** argv){
     auto path=(root/"DPE/DPE.ply").string();
     cloud::Preparation output(path,size_t(images.w)*images.h*images.n,s.writer,s.threads);
     int above=s.context>0?s.contextStep:0;
-    bool charts=s.peaks>=5 || s.challenge;
-    auto retained=[&](int d){return (s.review && d==4) || (s.surfaceEvidence>1 && (d==2 || d==4)) || (charts && (d==2 || d==s.peakWide));};
-    auto top=std::max({s.start+above,(s.review || s.surfaceEvidence>1)?4:0,charts?s.peakWide:0});
-    auto pyramid=buildLevels(scene,images,top,s.floatImages);
-    if(s.surfaceEvidence>1)for(int i=0;i<3;i++)s.surfaceLevels[i]=pyramid[2*i]->g.image;
+    auto pyramid=buildLevels(scene,images,std::max(s.start+above,s.review?4:0),s.floatImages);
     time.mark("pyramid");
     FieldData current,rival;
-    Buffer<float4> directions;
-    if(s.normalPrior>0 || s.normalModels>0 || s.modeSeeds){
-        directions.reset(2*axial::count);directions.fill();
-        s.orientationTable=directions.get();
-    }
     for(int d=s.start;d>=0;d--){
         Geometry g=pyramid[d]->g;
         if(above)s.overview=pyramid[d+above]->g.image;
@@ -545,7 +455,7 @@ int solve(int argc,char** argv){
             if(s.verify)diagnostics(g,rival,s,"");
         }
         searchLevel(g,parent,current,next,scene,images,s,time);
-        if(d<s.start && !above && !retained(d+1))pyramid[d+1].reset();
+        if(d<s.start && !above && !(s.review && d+1==4))pyramid[d+1].reset();
         if(s.rival && d==s.rivalLevel){
             if(!next.plane.size())next=FieldData(g.size());
             Choices extra(g,s.tieViews);
@@ -627,7 +537,7 @@ int solve(int argc,char** argv){
             std::swap(current,next);
         }
         FieldData before;
-        if((s.witness || s.challenge) && ((s.support && d==s.supportLevel) || (s.models && d==s.modelLevel))){
+        if(s.witness && ((s.support && d==s.supportLevel) || (s.models && d==s.modelLevel))){
             before=FieldData(g.size());
             CUDA(cudaMemcpyAsync(before.plane.get(),current.plane.get(),sizeof(float4)*g.size(),cudaMemcpyDeviceToDevice));
             CUDA(cudaMemcpyAsync(before.mask.get(),current.mask.get(),sizeof(unsigned)*g.size(),cudaMemcpyDeviceToDevice));
@@ -647,13 +557,12 @@ int solve(int argc,char** argv){
             expand(g,pyramid[0]->g,ties,current.get(),next.get(),images,s,time,dump);
             std::swap(current,next);
         }
-        if(before.plane.size() && s.witness){
+        if(before.plane.size()){
             Choices extra(g,s.tieViews);
             verifyModels(g,extra.update(g,before.get(),0),before.get(),current.get(),s,time);
         }
-        if(before.plane.size() && s.challenge)challengeModels(g,before.get(),current.get(),s,time,pyramid);
-        if(above && !retained(d+above))pyramid[d+above].reset();
-        if(s.peaks && d==0)refinePeaks(g,current.get(),s,time,pyramid);
+        if(above && !(s.review && d+above==4))pyramid[d+above].reset();
+        if(s.peaks && d==0)refinePeaks(g,current.get(),s,time);
         // Late modes keep the supplied cameras for every photo sweep.
         if(s.calibrate>=4 && d==0)calibrate(pyramid,scene,g,current.get(),s,time);
         diagnostics(g,current,s,dump);

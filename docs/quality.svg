@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="578" viewBox="0 0 1240 578" role="img">
+<title>InstantMVS wall time and ETH3D point cloud F1 at 2 cm</title>
+<rect width="1240" height="578" fill="#f5f8fc" rx="16"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#142943">
+<text x="32" y="44" font-size="30" font-weight="700" fill="#142943" text-anchor="start">Reconstruction quality and wall time</text>
+<text x="1204" y="42" font-size="18" font-weight="600" fill="#435d77" text-anchor="end">ETH3D   /   RTX 5090   /   F1 @ 2 cm</text>
+<rect x="24" y="70" width="586.000" height="440" rx="12" fill="#ffffff"/>
+<text x="46" y="110" font-size="25" font-weight="700" fill="#142943" text-anchor="start">Meadow</text>
+<text x="586" y="108" font-size="17" font-weight="400" fill="#50617a" text-anchor="end">15 views   ·   6201 × 4135</text>
+<text x="47" y="148" font-size="14" font-weight="700" fill="#536581" text-anchor="start">PRESET</text>
+<text x="189" y="148" font-size="14" font-weight="700" fill="#536581" text-anchor="start">F1   /   0–100%</text>
+<text x="584" y="148" font-size="14" font-weight="700" fill="#536581" text-anchor="end">WALL TIME</text>
+<text x="46" y="186" font-size="16" font-weight="600" fill="#142943" text-anchor="start">DPE-MVS</text>
+<rect x="189" y="172" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="189" y="172" width="165.026" height="14" rx="4" fill="#6e819e"/>
+<text x="475" y="186" font-size="17" font-weight="700" fill="#6e819e" text-anchor="end">83.35%</text>
+<text x="586" y="186" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">1520.79 s</text>
+<text x="46" y="228" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Compact43</text>
+<rect x="189" y="214" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="189" y="214" width="164.843" height="14" rx="4" fill="#087d76"/>
+<text x="475" y="228" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">83.25%</text>
+<text x="586" y="228" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">201.68 s</text>
+<text x="46" y="270" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Range98</text>
+<rect x="189" y="256" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="189" y="256" width="162.282" height="14" rx="4" fill="#087d76"/>
+<text x="475" y="270" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">81.96%</text>
+<text x="586" y="270" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">1.1222 s</text>
+<text x="46" y="312" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Triangle61</text>
+<rect x="189" y="298" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="189" y="298" width="156.782" height="14" rx="4" fill="#087d76"/>
+<text x="475" y="312" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">79.18%</text>
+<text x="586" y="312" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.9773 s</text>
+<text x="46" y="354" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Aperture3</text>
+<rect x="189" y="340" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="189" y="340" width="89.922" height="14" rx="4" fill="#087d76"/>
+<text x="475" y="354" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">45.42%</text>
+<text x="586" y="354" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.3066 s</text>
+<rect x="46" y="377" width="540.000" height="1" rx="0" fill="#dfe6f2"/>
+<text x="46" y="400" font-size="14" font-weight="700" fill="#6046ba" text-anchor="start">GPU SCREEN   /   APPROXIMATE</text>
+<text x="46" y="430" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Minimum time</text>
+<rect x="189" y="416" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="189" y="416" width="54.031" height="14" rx="4" fill="#6046ba"/>
+<text x="475" y="430" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">27.29%</text>
+<text x="586" y="430" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.2502 s</text>
+<text x="46" y="472" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Best under 1 s</text>
+<rect x="189" y="458" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="189" y="458" width="162.962" height="14" rx="4" fill="#6046ba"/>
+<text x="475" y="472" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">82.30%</text>
+<text x="586" y="472" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.9582 s</text>
+<rect x="630" y="70" width="586.000" height="440" rx="12" fill="#ffffff"/>
+<text x="652" y="110" font-size="25" font-weight="700" fill="#142943" text-anchor="start">Pipes</text>
+<text x="1192" y="108" font-size="17" font-weight="400" fill="#50617a" text-anchor="end">14 views   ·   6220 × 4141</text>
+<text x="653" y="148" font-size="14" font-weight="700" fill="#536581" text-anchor="start">PRESET</text>
+<text x="795" y="148" font-size="14" font-weight="700" fill="#536581" text-anchor="start">F1   /   0–100%</text>
+<text x="1190" y="148" font-size="14" font-weight="700" fill="#536581" text-anchor="end">WALL TIME</text>
+<text x="652" y="186" font-size="16" font-weight="600" fill="#142943" text-anchor="start">DPE-MVS</text>
+<rect x="795" y="172" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="795" y="172" width="178.781" height="14" rx="4" fill="#6e819e"/>
+<text x="1081" y="186" font-size="17" font-weight="700" fill="#6e819e" text-anchor="end">90.29%</text>
+<text x="1192" y="186" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">1030.39 s</text>
+<text x="652" y="228" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Compact43</text>
+<rect x="795" y="214" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="795" y="214" width="178.797" height="14" rx="4" fill="#087d76"/>
+<text x="1081" y="228" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">90.30%</text>
+<text x="1192" y="228" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">170.09 s</text>
+<text x="652" y="270" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Range98</text>
+<rect x="795" y="256" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="795" y="256" width="178.898" height="14" rx="4" fill="#087d76"/>
+<text x="1081" y="270" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">90.35%</text>
+<text x="1192" y="270" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">1.0361 s</text>
+<text x="652" y="312" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Fan45</text>
+<rect x="795" y="298" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="795" y="298" width="180.476" height="14" rx="4" fill="#087d76"/>
+<text x="1081" y="312" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">91.15%</text>
+<text x="1192" y="312" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.9748 s</text>
+<text x="652" y="354" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Aperture3</text>
+<rect x="795" y="340" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="795" y="340" width="80.163" height="14" rx="4" fill="#087d76"/>
+<text x="1081" y="354" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">40.49%</text>
+<text x="1192" y="354" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.3152 s</text>
+<rect x="652" y="377" width="540.000" height="1" rx="0" fill="#dfe6f2"/>
+<text x="652" y="400" font-size="14" font-weight="700" fill="#6046ba" text-anchor="start">GPU SCREEN   /   APPROXIMATE</text>
+<text x="652" y="430" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Minimum time</text>
+<rect x="795" y="416" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="795" y="416" width="53.882" height="14" rx="4" fill="#6046ba"/>
+<text x="1081" y="430" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">27.21%</text>
+<text x="1192" y="430" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.2486 s</text>
+<text x="652" y="472" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Best under 1 s</text>
+<rect x="795" y="458" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="795" y="458" width="182.728" height="14" rx="4" fill="#6046ba"/>
+<text x="1081" y="472" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">92.29%</text>
+<text x="1192" y="472" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.9994 s</text>
+<text x="34" y="548" font-size="18" font-weight="400" fill="#435d77" text-anchor="start">Top five rows use the ETH3D evaluator. The GPU screen is a separate search on the same images.</text>
+</g></svg>

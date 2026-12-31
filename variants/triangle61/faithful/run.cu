@@ -12,9 +12,6 @@
 #include <future>
 #include <omp.h>
 #include "common.h"
-#ifdef IDPE_DIAGNOSTIC
-#include "../lattice/agreement.h"
-#endif
 #include "pictures.cuh"
 #include "../output/prepare.cuh"
 #include "scene.h"
@@ -309,7 +306,6 @@ void visit(const Config& cfg, const std::vector<View>& scene, const Scale& scale
 }
 #ifdef IDPE_DIAGNOSTIC
 #include "replay.cuh"
-#include "lattice.inc"
 #endif
 #ifdef IDPE_BOOTSTRAP
 #include "seed.cuh"
@@ -359,7 +355,6 @@ void run(const fs::path& root, Config cfg) {
             throw std::runtime_error("incompatible replay options");
         std::vector<MapOwner> restored(m);
         diagnostic::fields(cfg.mapsIn,scene,restored,false);
-        diagnostic::lattice_test::apply(scene,restored);
         fuse(scene,restored,out.string(),cfg);
         return;
     }
@@ -448,8 +443,6 @@ int main(int argc,char** argv) try {
         else if(key=="--compare-kernels" && i+1<argc)cfg.compare=std::stoi(argv[++i]);
         else if(key=="--capture" && i+1<argc)cfg.capture=argv[++i];
         else if(key=="--replay" && i+1<argc)cfg.replay=argv[++i];
-        else if(key=="--lattice" && i+1<argc)diagnostic::lattice_test::stride=std::stoi(argv[++i]);
-        else if(key=="--lattice-rule" && i+1<argc)diagnostic::lattice_test::policy=std::stoi(argv[++i]);
         else if(key=="--maps-in" && i+1<argc)cfg.mapsIn=argv[++i];
         else if(key=="--maps-out" && i+1<argc)cfg.mapsOut=argv[++i];
         else if(key=="--dump" && i+1<argc)cfg.dump=argv[++i];

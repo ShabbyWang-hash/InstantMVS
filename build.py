@@ -10,7 +10,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parent
-PRESETS = ("fast", "compact43", "support", "early", "mid", "range98", "focus1", "focus2", "aperture3")
+PRESETS = ("fast", "compact43", "support", "early", "mid", "range98", "focus1", "focus2", "aperture3", "fan45", "triangle61", "broad28")
 
 
 def sources(preset, config):
@@ -18,7 +18,7 @@ def sources(preset, config):
     standalone = preset in ("fast", "compact43")
     target = ROOT / "engine" / preset if standalone else ROOT / "build" / (preset + "-sources")
     for key in config["source_files"]:
-        src = target / key if standalone else ROOT / "variants" / preset / key
+        src = target / key if standalone else ROOT / "variants" / config.get("variant", preset) / key
         if not standalone and not src.exists():
             src = ROOT / "engine/fast" / key
         if not standalone:

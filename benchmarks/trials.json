@@ -232,6 +232,93 @@
       "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
     },
     {
+      "trial": "fan45-meadow-01",
+      "scene": "meadow",
+      "preset": "fan45",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 0.9651100970804691,
+      "points": 47698545,
+      "scores": {
+        "1cm": [
+          0.576548,
+          0.62546,
+          0.600009
+        ],
+        "2cm": [
+          0.705342,
+          0.831064,
+          0.763059
+        ],
+        "5cm": [
+          0.842346,
+          0.940821,
+          0.888864
+        ]
+      },
+      "ply_sha256": "5a14790842624f5e15996618637166e441fc789d7f1226c8b445afebe891104e",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "d699fa60c25d8b580c620787a0be1eda154f39c0aa76435b2a143737d0838349",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "triangle61-meadow-01",
+      "scene": "meadow",
+      "preset": "triangle61",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 0.9772727340459824,
+      "points": 10372197,
+      "scores": {
+        "1cm": [
+          0.567523,
+          0.606073,
+          0.586165
+        ],
+        "2cm": [
+          0.755517,
+          0.831805,
+          0.791828
+        ],
+        "5cm": [
+          0.89939,
+          0.934729,
+          0.916719
+        ]
+      },
+      "ply_sha256": "9762fff71ab87cd285f785f884ba6af335a5c49ba850754bd16cbcdb6db662dc",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "d44a40ec834e3387e1c54c6a704fa289077eedb07b85e74f4736c1dc6d248668",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "broad28-meadow-01",
+      "scene": "meadow",
+      "preset": "broad28",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 0.760717960074544,
+      "points": 51874053,
+      "scores": {
+        "1cm": [
+          0.535564,
+          0.69217,
+          0.603879
+        ],
+        "2cm": [
+          0.679024,
+          0.881888,
+          0.767273
+        ],
+        "5cm": [
+          0.836862,
+          0.959025,
+          0.893789
+        ]
+      },
+      "ply_sha256": "8ce02a0e2ddecbc061819de276321c4db68e39e975b8b68c552956f2974bb80d",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "0704d3c5d1c6aba0a4527be63dbce9f91a2db275f662e3df54e9fb8c8b6f044d",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
       "trial": "upstream-pipes-01",
       "scene": "pipes",
       "preset": "DPE-MVS",
@@ -432,6 +519,93 @@
       "ply_sha256": "2dd8f16bd862399c99b6c06c27575638984584db8514a7bced6d8f9bf368d71d",
       "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
       "exe_sha256": "99c8bf1f1d7642258f10e4d17185d9cc88bfad0fd6b1db2c55f82540421860fa",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "fan45-pipes-01",
+      "scene": "pipes",
+      "preset": "fan45",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 0.9747843183577061,
+      "points": 88021901,
+      "scores": {
+        "1cm": [
+          0.834486,
+          0.788988,
+          0.8111
+        ],
+        "2cm": [
+          0.939957,
+          0.884706,
+          0.911495
+        ],
+        "5cm": [
+          0.972442,
+          0.939016,
+          0.955437
+        ]
+      },
+      "ply_sha256": "45f963e660d0cc9fbc83eaa591cc4ff7098524ec2f8d1994937caca64acaf528",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "d699fa60c25d8b580c620787a0be1eda154f39c0aa76435b2a143737d0838349",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "triangle61-pipes-01",
+      "scene": "pipes",
+      "preset": "triangle61",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 0.8482772726565599,
+      "points": 19190120,
+      "scores": {
+        "1cm": [
+          0.813554,
+          0.684156,
+          0.743266
+        ],
+        "2cm": [
+          0.897944,
+          0.773864,
+          0.8313
+        ],
+        "5cm": [
+          0.949961,
+          0.900748,
+          0.9247
+        ]
+      },
+      "ply_sha256": "822fcaf0aa987990a0b26b951e3b055ac2af26c1209e60211ae0408922c59111",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "d44a40ec834e3387e1c54c6a704fa289077eedb07b85e74f4736c1dc6d248668",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "broad28-pipes-01",
+      "scene": "pipes",
+      "preset": "broad28",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 0.6820612233132124,
+      "points": 89548312,
+      "scores": {
+        "1cm": [
+          0.858268,
+          0.787722,
+          0.821483
+        ],
+        "2cm": [
+          0.941283,
+          0.853994,
+          0.895517
+        ],
+        "5cm": [
+          0.974179,
+          0.945875,
+          0.959818
+        ]
+      },
+      "ply_sha256": "6aa47c2d3715b039056d7feeff5f2576e45afb42214e696576f19547c8d77fdb",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "0704d3c5d1c6aba0a4527be63dbce9f91a2db275f662e3df54e9fb8c8b6f044d",
       "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
     },
     {

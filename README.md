@@ -2,11 +2,28 @@
 
 **Training-free multi-view stereo on CUDA.** Turn calibrated JPEGs into a colored point cloud with a single command. No model weights or training step.
 
-On one RTX 5090, the best sub-second runs at **2 cm** reached **82.30% F1 in 0.9582 s** on Meadow and **92.29% in 0.9994 s** on Pipes. These are individual development runs scored with our GPU evaluator. Both start with the full-resolution images and include writing the fused PLY.
+On a single **RTX 5090**, InstantMVS reconstructed ETH3D Meadow in **0.9773 s** and Pipes in **0.9748 s**, reaching **79.18%** and **91.15% F1 at 2 cm** with the official ETH3D evaluator. Both runs start from full-resolution images and include writing the colored point cloud.
 
 [Quick start](#quick-start) · [Four operating points](#four-operating-points) · [DPE-MVS comparison](#dpe-mvs-comparison) · [Trial records](benchmarks/trials.json)
 
+![Measured F1 and wall time on Meadow and Pipes](docs/quality.svg)
+
 ## Point clouds side by side
+
+### Under one second
+
+The right column shows the **same Fan45 preset** on both scenes. The chart above uses Triangle61 for Meadow because it achieved the higher 2 cm F1. Each row uses the same camera and projection for the two point clouds.
+
+| Original DPE-MVS | InstantMVS · Fan45 |
+|:---:|:---:|
+| ![Meadow, DPE-MVS, camera 5](docs/meadow-upstream-5.jpg) | ![Meadow, Fan45, camera 5](docs/meadow-fan45-5.jpg) |
+| Meadow · 83.35% F1 | **0.9651 s** · 76.31% F1 |
+| ![Pipes, DPE-MVS, camera 1](docs/pipes-upstream-1.jpg) | ![Pipes, Fan45, camera 1](docs/pipes-fan45-1.jpg) |
+| Pipes · 90.29% F1 | **0.9748 s** · 91.15% F1 |
+
+F1 at 2 cm. Baseline values are medians. The views show how much of the building, grass, pipework and walls survives fusion.
+
+### Original pipeline
 
 **ETH3D Terrace** · 23 images at 6206 × 4136 · **7.24× faster** · F1 at 2 cm changed from **91.18% to 91.16%**. Each row shows both reconstructions through the same camera. Click an image for the full rendering.
 
@@ -18,16 +35,16 @@ On one RTX 5090, the best sub-second runs at **2 cm** reached **82.30% F1 in 0.9
 
 ## Quick start
 
-Linux x86-64, Python 3, CUDA Toolkit with `nvcc`, a compatible C++17 compiler with OpenMP, OpenCV 4 development libraries and `pkg-config`. Tested build target: RTX 5090, CUDA 12.8, SM 120.
+Linux x86-64, Python 3, CUDA Toolkit with `nvcc`, a compatible C++17 compiler with OpenMP, OpenCV 4 development libraries and `pkg-config`. We built the release with CUDA 12.8 for RTX 5090 (SM 120).
 
 ```bash
 git clone https://github.com/ShabbyWang-hash/InstantMVS.git
 cd InstantMVS
-python3 build.py fast -j 4
+python3 build.py fan45 -j 4
 python3 -m pip install numpy Pillow
 python3 demo.py example
 ./instantmvs example --check
-./instantmvs example --preset fast -o output-fast
+./instantmvs example --preset fan45 -o output-fast
 ```
 
 Open `output-fast/DPE/DPE.ply` in CloudCompare or MeshLab. NumPy and Pillow are only needed to generate the nine-camera demo. Pass `--opencv /path/to/prefix` to the build for a local OpenCV installation.
@@ -56,14 +73,25 @@ Full-resolution ETH3D inputs on a single NVIDIA GeForce RTX 5090. Meadow has 15 
 | | Pipes | `focus2` | **0.2486** | 17.14 | 27.21 | GPU screen |
 | Quality around 1.1 s | Meadow | `range98` | 1.1222 | 66.59 | 81.96 | ETH3D |
 | | Pipes | `range98` | 1.0361 | 82.96 | 90.35 | ETH3D |
+| Best below 1 s at 2 cm | Meadow | `triangle61` | **0.9773** | 58.62 | **79.18** | ETH3D |
+| | Pipes | `fan45` | **0.9748** | 81.11 | **91.15** | ETH3D |
+| Best below 1 s at 1 cm | Meadow | `broad28` | 0.7607 | **60.39** | 76.73 | ETH3D |
+| | Pipes | `broad28` | 0.6821 | **82.15** | 89.55 | ETH3D |
+
+For the shortest runs scored with the ETH3D evaluator, `aperture3` took **0.3066 s** on Meadow (30.20 / 45.42% F1) and **0.3152 s** on Pipes (29.53 / 40.49%). The minimum-time solvers sacrifice substantial surface coverage.
+
+### Additional sub-second candidates
+
+The development search used a separate, approximate GPU scoring pass. These candidates still need scoring with the ETH3D evaluator. We include them so the fastest high-scoring runs can be reproduced.
+
+| Goal | Scene | Preset | Wall (s) ↓ | F1 @ 1 cm ↑ | F1 @ 2 cm ↑ | Scoring |
+|---|---|---|---:|---:|---:|---|
 | Best below 1 s at 2 cm | Meadow | `early` | **0.9582** | 64.87 | **82.30** | GPU screen |
 | | Pipes | `mid` | **0.9994** | 82.06 | **92.29** | GPU screen |
 | Best below 1 s at 1 cm | Meadow | `fast` | 0.9675 | **65.96** | 81.65 | GPU screen |
 | | Pipes | `support` | 0.7531 | **85.88** | 92.05 | GPU screen |
 
-For the shortest runs scored with the ETH3D evaluator, `aperture3` took **0.3066 s** on Meadow (30.20 / 45.42% F1) and **0.3152 s** on Pipes (29.53 / 40.49%). The minimum-time solvers sacrifice substantial surface coverage.
-
-Choose a [preset](configs) explicitly. The solver has no scene-name dispatch. For example, to run the quality preset on a new scene:
+Choose a [preset](configs) explicitly. The solver has no scene-name dispatch. For example, to run the quality preset on a new scene, use the following commands.
 
 ```bash
 python3 build.py range98 -j 4
@@ -83,6 +111,20 @@ python3 build.py range98 -j 4
 
 On **DTU Scan 24** (49 images, 1554 × 1162), the mean bidirectional point distance was **0.33620 mm** for Compact43 and **0.33737 mm** for DPE-MVS. Runtime fell from 369.03 s to 42.00 s (**8.79×**). Lower distance is better. This is a single-scan result.
 
+## Published results on overlapping scenes
+
+These are **different input resolutions**. FlashMVS reports 780 × 520, while InstantMVS uses 6201 × 4135 or 6220 × 4141 inputs and multiscale processing. The table gives context for point-cloud quality only. The two projects used different preparation and timing procedures.
+
+| ETH3D F1 @ 2 cm | Input | Meadow | Pipes |
+|---|---|---:|---:|
+| FlashMVS precision, fixed fusion thresholds | 780 × 520 | 55.18% | 51.90% |
+| FlashMVS precision, default adaptive thresholds | 780 × 520 | 46.15% | 37.42% |
+| FlashMVS precision, 5 mm cap | 780 × 520 | 32.41% | 35.55% |
+| InstantMVS, best locally evaluated under 1 s at 2 cm | Native | 79.18% | 91.15% |
+| InstantMVS, Range98 | Native | 81.96% | 90.35% |
+
+FlashMVS values come from its [per-scene fusion experiments](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/fusion.json). Our [trial records](benchmarks/trials.json) include accuracy and completeness. [WishMVS](https://github.com/weiyixue999/WishMVS/tree/77ecd109cc488742a0f475182fc26c520a0d4a34) reports timings on Mip-NeRF 360 with a 512 px long edge and an RTX 4090. We found no corresponding ETH3D F1 values in that report.
+
 ## Measurement protocol
 
 - **Clock.** A fresh solver process starts with a warm OS input cache. Timing covers initialization, reading, matching, fusion, writing the colored PLY and process exit. Scene preparation, scoring and an explicit disk sync are outside the timer. The upstream baseline keeps its default diagnostic writes.
@@ -90,5 +132,5 @@ On **DTU Scan 24** (49 images, 1554 × 1162), the mean bidirectional point dista
 - **GPU screen.** Our [approximate GPU evaluator](benchmarks/screen) uses float arithmetic and spatial bins. We selected runs separately by scene and tolerance from 635 Meadow and 712 Pipes trials under one second with stable sampled GPU allocations. These are development measurements. Runtime varies between launches, especially close to the one-second boundary.
 - **Scope.** The sub-second measurements cover two scenes. The four-scene and DTU comparisons use Compact43. Scores from different evaluators should be compared separately.
 
-[Raw measurements and hashes](benchmarks/trials.json) · [Source and dataset credits](NOTICE.md)
+[Reproduce the measurements](benchmarks/README.md) · [Raw measurements and hashes](benchmarks/trials.json) · [Source and dataset credits](NOTICE.md)
 
