@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Run a fixed CUDA preset on a DPE-MVS folder without modifying the input."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parent
+
+
+def check(scene):
+    with (scene / "pair.txt").open() as stream:
+        tokens = iter(stream.read().split())
+    try:
+        n = int(next(tokens))
+        if not 2 <= n <= 100000:
+            raise ValueError("Expected at least two reference images.")
+        views = {}
+        for _ in range(n):
+            idx, count = int(next(tokens)), int(next(tokens))
+            if idx < 0 or idx in views or not 0 <= count <= n:
+                raise ValueError("Invalid reference or pair count.")
+            pairs = [(int(next(tokens)), float(next(tokens))) for _ in range(count)]
+            positive = [j for j, w in pairs if w > 0]
+            if not 1 <= len(positive) <= 31 or idx in positive or len(set(positive)) != len(positive):
+                raise ValueError(f"Invalid positive pair list for view {idx}.")
+            views[idx] = positive
+            for file in (scene / "images" / f"{idx:08d}.jpg", scene / "cams" / f"{idx:08d}_cam.txt"):
+                if not file.is_file():
+                    raise ValueError(f"Missing {file}")
+        if any(other not in views for group in views.values() for other in group):
+            raise ValueError("Found a source camera with no reference entry.")
+        return n
+    except StopIteration as exc:
+        raise ValueError("Incomplete pair.txt") from exc
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("scene", type=Path)
+    parser.add_argument("--preset", default="fast", choices=["fast", "compact43", "support", "early", "mid", "range98", "focus1", "focus2", "aperture3"])
+    parser.add_argument("-o", "--output", type=Path, help="New output directory, default ./result-PRESET")
+    parser.add_argument("--check", action="store_true", help="Check file names and view graph on CPU, then exit")
+    args = parser.parse_args()
+    src = args.scene.resolve()
+    n = check(src)
+    if args.check:
+        print(f"{n} reference images, camera files and positive source lists found.")
+        return
+    binary = ROOT / "build" / args.preset
+    if not binary.is_file():
+        raise ValueError(f"Build this preset first with python3 build.py {args.preset}")
+    cfg = json.loads((ROOT / "configs" / (args.preset + ".json")).read_text())
+    dest = (args.output or Path("result-" + args.preset)).absolute()
+    dest.mkdir(parents=True, exist_ok=False)
+    for name in ("cams", "images", "pair.txt"):
+        (dest / name).symlink_to(src / name)
+    cmd = [str(binary), str(dest), *cfg["arguments"]]
+    start = time.perf_counter()
+    subprocess.run(cmd, check=True)
+    wall = time.perf_counter() - start
+    ply = dest / "DPE" / "DPE.ply"
+    with ply.open("rb") as f:
+        header = f.read(4096).split(b"end_header\n")[0]
+    count = int(header.split(b"element vertex ")[1].splitlines()[0])
+    if count == 0 or ply.stat().st_size != len(header) + len(b"end_header\n") + 15 * count:
+        raise ValueError("Empty or incomplete output cloud.")
+    print(f"{count:,} points in {wall:.4f} s. Output at {ply}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+        sys.exit(f"InstantMVS: {exc}")
+

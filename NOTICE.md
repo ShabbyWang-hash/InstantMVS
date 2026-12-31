@@ -1,0 +1,8 @@
+# Credits
+
+InstantMVS builds on [DPE-MVS](https://github.com/M3phist0/DPE-MVS/tree/129e6530cd80ad4ab7697b1b7a8c9a305986c1a7/DPE-MVS). The original MIT copyright and permission notice for that code is included in [the Compact43 sources](engine/compact43/faithful/LICENSE) and [the shared sources](engine/fast/faithful/LICENSE). The CUDA implementations, presets, wrappers and benchmark records in this repository are research snapshots. Internal identifiers include InstantDPE and IDPE.
+
+The Terrace illustrations are projections of point clouds reconstructed from the [ETH3D](https://www.eth3d.net/datasets) benchmark by Schöps et al. The two runs are `upstream-terrace-04` and `compact43-terrace-01`. We thank the [ETH3D evaluation project](https://github.com/ETH3D/multi-view-evaluation) and the [DTU Robot Image Data Sets](https://roboimagedata.compute.dtu.dk/) team. Please follow the original dataset terms when obtaining or using the data.
+
+[FlashMVS](https://github.com/mixcafer/FlashMVS) and [WishMVS](https://github.com/weiyixue999/WishMVS) are related projects. The benchmarks here compare InstantMVS to DPE-MVS. Image sizes, input formats, hardware, evaluation sets and timing boundaries differ across the projects.
+

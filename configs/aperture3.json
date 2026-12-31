@@ -1,0 +1,41 @@
+{
+  "preset": "aperture3",
+  "arguments": [
+    "--writer",
+    "2",
+    "--evidence",
+    "2",
+    "--pool",
+    "4",
+    "--tilt",
+    ".5",
+    "--bins",
+    "512",
+    "--pitch",
+    "24",
+    "--views",
+    "5"
+  ],
+  "tested_executable_sha256": "4008cea1266dac54cf55b46a66ef31a7da6aef9793f5d7219b5fe7992112cceb",
+  "units": [],
+  "source_files": {
+    "faithful/LICENSE": "7aade8503cac2f2f534b07d959fdb6b1ee2794193ad4b413eb2b3a7698d35da9",
+    "faithful/common.h": "a70b2bedc95d428a814fe16b92e455b8aae5fbb63b43ba784b5427ef42de25a9",
+    "focus/cameras.cuh": "169cd52cd37906d2857098d9f25baa99b01b393095b7449c52441217fec32cc3",
+    "focus/consensus.cuh": "50de525daac43ef0606d43c24f0af87a6dc9b8f702734ef3a2c522fa21007dcf",
+    "focus/emit.cuh": "46750acc676fc48d18aed54c71b6822a5fc9a5eb2ccfb94bfceac1d1da801e7b",
+    "focus/images.cuh": "62c00a8f1e5b9dd38a500d6b3cd8fc3bbf6559bf1f08c5977a9a4c1522f2b398",
+    "focus/optics.cuh": "7a45a4f80e908afafaf040174db0fb91986b93a5325c3b4d9a4d97aabfb95076",
+    "focus/run.cu": "92adab7fda564bdab2d9b355e2a6dc9fa66bd974c662fecea60f47609a96ab54",
+    "focus/solve.cuh": "c6ef0964b65314c53d6b5ff8b43bdc0d50b7499b6412060c6d85ab938595de60",
+    "focus/spectrum.cuh": "3cea8b244b5fd0211aea726972f1950ddd03c664cff06cf806aaa1112ee09acd",
+    "focus/stack.cuh": "bbdb01fe65cd27c8c0d2eab6bffa6973b1bbf8abf8ecd6b26a375d33114f26fd",
+    "input/pictures.cu": "64ae06a94dc38ad377b42f2cea842682c9f44de17355d4e0fc5f92966c75759a",
+    "input/pictures.cuh": "062ed2f6602a689bbd9d97ef80c1ccead6fd30a45e17b00647abdaef9ef883e5",
+    "input/scene.h": "3a54c9c9cc11b59100d47e905a2b3fc81362390e022d54d1dd445bf02cb3d070",
+    "input/t0/entropy.cuh": "2b1b94142d6a877d4232749649731e119d4bdc6b9e42776c92561ad2bfba0d42",
+    "input/t0/inverse.cuh": "69b8d308a181e16a5eb70c64a13166918719b34345de82fdac84d516844e6994",
+    "input/t0/jpeg_scan.hpp": "e3bfd70543fe8c102ba787daaf0fcf7c44f9f0aaccbff20a16a7589b748db654",
+    "output/cloud.cuh": "48ef055506bf86e48daa8d683d7e13b3eed2392808c9819a0a1780c36e004bbe"
+  }
+}

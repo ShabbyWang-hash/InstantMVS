@@ -1,0 +1,831 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "scenes": {
+    "meadow": {
+      "n": 15,
+      "w": 6201,
+      "h": 4135
+    },
+    "pipes": {
+      "n": 14,
+      "w": 6220,
+      "h": 4141
+    },
+    "office": {
+      "n": 26,
+      "w": 6221,
+      "h": 4146
+    },
+    "terrace": {
+      "n": 23,
+      "w": 6206,
+      "h": 4136
+    },
+    "scan24": {
+      "n": 49,
+      "w": 1554,
+      "h": 1162
+    }
+  },
+  "trials": [
+    {
+      "trial": "upstream-meadow-02",
+      "scene": "meadow",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1493.1267452836037,
+      "points": 15006172,
+      "scores": {
+        "1cm": [
+          0.731141,
+          0.595419,
+          0.656337
+        ],
+        "2cm": [
+          0.840535,
+          0.825224,
+          0.832809
+        ],
+        "5cm": [
+          0.919889,
+          0.908471,
+          0.914145
+        ]
+      },
+      "ply_sha256": "55ca17a667d2438ad525991b31329fae3eb27950cdf87483e12e3a5fb8f9de2a",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "upstream-meadow-03",
+      "scene": "meadow",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1549.7946110572666,
+      "points": 15025210,
+      "scores": {
+        "1cm": [
+          0.731989,
+          0.594403,
+          0.65606
+        ],
+        "2cm": [
+          0.841047,
+          0.826064,
+          0.833488
+        ],
+        "5cm": [
+          0.920493,
+          0.909399,
+          0.914912
+        ]
+      },
+      "ply_sha256": "dbdd34a4361885c24a6169e98220393ae485b86e24920aa82a9a8818988a9ab9",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "upstream-meadow-04",
+      "scene": "meadow",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1526.843559589237,
+      "points": 15081416,
+      "scores": {
+        "1cm": [
+          0.731737,
+          0.596523,
+          0.657247
+        ],
+        "2cm": [
+          0.84075,
+          0.827842,
+          0.834246
+        ],
+        "5cm": [
+          0.919828,
+          0.910575,
+          0.915178
+        ]
+      },
+      "ply_sha256": "95794652eda5e13bd5b204b0f453edf6ecd6807728f49bd7d8d87fe1515c813e",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "prior/upstream-meadow-01",
+      "scene": "meadow",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1514.7304042819887,
+      "points": 15110004,
+      "scores": {
+        "1cm": [
+          0.730376,
+          0.595991,
+          0.656376
+        ],
+        "2cm": [
+          0.839209,
+          0.827756,
+          0.833443
+        ],
+        "5cm": [
+          0.919809,
+          0.911213,
+          0.915491
+        ]
+      },
+      "ply_sha256": "132e19de936cacaa7b4f2661f52ec96486139892ff4bd0d51bc7016771719a17",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "55da7687fb6407fe0a4978de4c17c66b8bf0d226fe04d8e48bffa3479ee4dceb",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "compact43-meadow-01",
+      "scene": "meadow",
+      "preset": "compact43",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 201.67746696434915,
+      "points": 15153936,
+      "scores": {
+        "1cm": [
+          0.734305,
+          0.593468,
+          0.656417
+        ],
+        "2cm": [
+          0.842053,
+          0.823242,
+          0.832541
+        ],
+        "5cm": [
+          0.919581,
+          0.906197,
+          0.91284
+        ]
+      },
+      "ply_sha256": "a804a26231448c7b04f6b62e1f05511945bb953dbcb1fb294876be5d5ce9b7a2",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "82267f015bb4f52c6b51ea82ccab405edbae0daa94fc39928f7097b7f19d6b22",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "aperture3-meadow-01",
+      "scene": "meadow",
+      "preset": "aperture3",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 0.30661060474812984,
+      "points": 26405480,
+      "scores": {
+        "1cm": [
+          0.31412,
+          0.290836,
+          0.30203
+        ],
+        "2cm": [
+          0.479947,
+          0.430984,
+          0.45415
+        ],
+        "5cm": [
+          0.706678,
+          0.607241,
+          0.653197
+        ]
+      },
+      "ply_sha256": "ba8cbe970ad3688047b86da3699febf275381d98bde75fbba6b2c282948ccb35",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "4008cea1266dac54cf55b46a66ef31a7da6aef9793f5d7219b5fe7992112cceb",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "range98-meadow-01",
+      "scene": "meadow",
+      "preset": "range98",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1.1222349368035793,
+      "points": 34414660,
+      "scores": {
+        "1cm": [
+          0.636863,
+          0.697665,
+          0.665879
+        ],
+        "2cm": [
+          0.77399,
+          0.87094,
+          0.819608
+        ],
+        "5cm": [
+          0.891794,
+          0.944932,
+          0.917594
+        ]
+      },
+      "ply_sha256": "f27bf8f9fd4a4ae9972bbf4ace0985a60bfe0d58fb9a9413511013b6f0d4f7e5",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "99c8bf1f1d7642258f10e4d17185d9cc88bfad0fd6b1db2c55f82540421860fa",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "upstream-pipes-01",
+      "scene": "pipes",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1087.1214763894677,
+      "points": 30566056,
+      "scores": {
+        "1cm": [
+          0.902777,
+          0.815058,
+          0.856677
+        ],
+        "2cm": [
+          0.954026,
+          0.85599,
+          0.902353
+        ],
+        "5cm": [
+          0.980369,
+          0.915239,
+          0.946685
+        ]
+      },
+      "ply_sha256": "3dfff650d3003867c8074188bc49f71881ab0fc5093437a82dbfaa71bfad5fb8",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "upstream-pipes-02",
+      "scene": "pipes",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1021.9702891781926,
+      "points": 30552318,
+      "scores": {
+        "1cm": [
+          0.903838,
+          0.816879,
+          0.858161
+        ],
+        "2cm": [
+          0.953713,
+          0.857337,
+          0.902961
+        ],
+        "5cm": [
+          0.980194,
+          0.917599,
+          0.947864
+        ]
+      },
+      "ply_sha256": "c35a164cfb4fdc764305bccf8408329710dcd8f2c8cf6a8a3abda317c9fd2fbf",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "upstream-pipes-03",
+      "scene": "pipes",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1012.9958788752556,
+      "points": 30628695,
+      "scores": {
+        "1cm": [
+          0.90291,
+          0.816258,
+          0.8574
+        ],
+        "2cm": [
+          0.953303,
+          0.857679,
+          0.902966
+        ],
+        "5cm": [
+          0.980017,
+          0.918009,
+          0.948
+        ]
+      },
+      "ply_sha256": "cde50cb066975d25cada6ca19570f15abe3ec4ca531fd9758063a3170efccad2",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "prior/upstream-pipes-02",
+      "scene": "pipes",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1038.8174695093185,
+      "points": 30625955,
+      "scores": {
+        "1cm": [
+          0.903639,
+          0.816,
+          0.857587
+        ],
+        "2cm": [
+          0.953979,
+          0.857022,
+          0.902905
+        ],
+        "5cm": [
+          0.98036,
+          0.915993,
+          0.947084
+        ]
+      },
+      "ply_sha256": "f835b83ac700b9856f126aaba4fcdc0e86fbdd0eae7c5f13c40893dbddecebf5",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "55da7687fb6407fe0a4978de4c17c66b8bf0d226fe04d8e48bffa3479ee4dceb",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "compact43-pipes-01",
+      "scene": "pipes",
+      "preset": "compact43",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 170.0871277861297,
+      "points": 31301314,
+      "scores": {
+        "1cm": [
+          0.899013,
+          0.816375,
+          0.855704
+        ],
+        "2cm": [
+          0.952404,
+          0.858494,
+          0.903014
+        ],
+        "5cm": [
+          0.979937,
+          0.917889,
+          0.947898
+        ]
+      },
+      "ply_sha256": "1017283041f8e5ea4e28c9ab73e18bbbe786927dad4af0e2f9b0e84b86bdf41d",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "82267f015bb4f52c6b51ea82ccab405edbae0daa94fc39928f7097b7f19d6b22",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "aperture3-pipes-01",
+      "scene": "pipes",
+      "preset": "aperture3",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 0.3152009844779968,
+      "points": 25958160,
+      "scores": {
+        "1cm": [
+          0.499711,
+          0.209585,
+          0.295312
+        ],
+        "2cm": [
+          0.623306,
+          0.299796,
+          0.404862
+        ],
+        "5cm": [
+          0.765878,
+          0.459794,
+          0.574617
+        ]
+      },
+      "ply_sha256": "abf515e004bbe6c201d982372af6b59dd3dda8ad4b7951f325bfcae17b048862",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "4008cea1266dac54cf55b46a66ef31a7da6aef9793f5d7219b5fe7992112cceb",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "range98-pipes-01",
+      "scene": "pipes",
+      "preset": "range98",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1.0361454598605633,
+      "points": 62680314,
+      "scores": {
+        "1cm": [
+          0.870949,
+          0.792013,
+          0.829607
+        ],
+        "2cm": [
+          0.943891,
+          0.86647,
+          0.903525
+        ],
+        "5cm": [
+          0.983258,
+          0.930297,
+          0.956045
+        ]
+      },
+      "ply_sha256": "2dd8f16bd862399c99b6c06c27575638984584db8514a7bced6d8f9bf368d71d",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "99c8bf1f1d7642258f10e4d17185d9cc88bfad0fd6b1db2c55f82540421860fa",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "upstream-office-02",
+      "scene": "office",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 2542.483409151435,
+      "points": 29559045,
+      "scores": {
+        "1cm": [
+          0.868744,
+          0.902518,
+          0.885309
+        ],
+        "2cm": [
+          0.936209,
+          0.941745,
+          0.938969
+        ],
+        "5cm": [
+          0.97656,
+          0.966572,
+          0.971541
+        ]
+      },
+      "ply_sha256": "5da7b0802bd6402ef97bc210e905855a0249fe60662955f0ad080e99104d5641",
+      "input_sha256": "6b1d8d1f4b298cf1d020aa473d54cc2987dbc24b401153c39b7eb22561ada7a0",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "upstream-office-04",
+      "scene": "office",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 2511.3002906627953,
+      "points": 30337513,
+      "scores": {
+        "1cm": [
+          0.869374,
+          0.903584,
+          0.886149
+        ],
+        "2cm": [
+          0.936988,
+          0.94232,
+          0.939646
+        ],
+        "5cm": [
+          0.976306,
+          0.967137,
+          0.9717
+        ]
+      },
+      "ply_sha256": "2ebe2f5e2a3759d9fbf56834bf8f7a7a97ace910bc6566843ed9ef92315fb43d",
+      "input_sha256": "6b1d8d1f4b298cf1d020aa473d54cc2987dbc24b401153c39b7eb22561ada7a0",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "compact43-office-01",
+      "scene": "office",
+      "preset": "compact43",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 375.3698430657387,
+      "points": 30159951,
+      "scores": {
+        "1cm": [
+          0.85986,
+          0.903866,
+          0.881314
+        ],
+        "2cm": [
+          0.932605,
+          0.94196,
+          0.937259
+        ],
+        "5cm": [
+          0.975462,
+          0.967547,
+          0.971488
+        ]
+      },
+      "ply_sha256": "ffa8226c6779d756347e7d7fc3ca9728bf67e9cf43a9b96b83fdc38229301b1d",
+      "input_sha256": "6b1d8d1f4b298cf1d020aa473d54cc2987dbc24b401153c39b7eb22561ada7a0",
+      "exe_sha256": "82267f015bb4f52c6b51ea82ccab405edbae0daa94fc39928f7097b7f19d6b22",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "upstream-terrace-04",
+      "scene": "terrace",
+      "preset": "DPE-MVS",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 1964.3879720903933,
+      "points": 33977274,
+      "scores": {
+        "1cm": [
+          0.886945,
+          0.7802,
+          0.830155
+        ],
+        "2cm": [
+          0.948689,
+          0.877757,
+          0.911846
+        ],
+        "5cm": [
+          0.979249,
+          0.957552,
+          0.968279
+        ]
+      },
+      "ply_sha256": "58b0d9470d54eacda7ffa0de93ab271bac7bed80647b45b10c56e9b8f51d28d4",
+      "input_sha256": "62a019ed30c36428fe5ed01be6ce0fc1fd14d86249e8e31597059a243a618475",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "compact43-terrace-01",
+      "scene": "terrace",
+      "preset": "compact43",
+      "protocol": "ETH3D official evaluator",
+      "seconds": 271.40444603934884,
+      "points": 34125862,
+      "scores": {
+        "1cm": [
+          0.886775,
+          0.780273,
+          0.830122
+        ],
+        "2cm": [
+          0.948542,
+          0.877505,
+          0.911642
+        ],
+        "5cm": [
+          0.979352,
+          0.957327,
+          0.968215
+        ]
+      },
+      "ply_sha256": "68ed5333d8e6be08184993cbe6d3a4a4337e79e2456fba5fbdf22fa92230f82f",
+      "input_sha256": "62a019ed30c36428fe5ed01be6ce0fc1fd14d86249e8e31597059a243a618475",
+      "exe_sha256": "82267f015bb4f52c6b51ea82ccab405edbae0daa94fc39928f7097b7f19d6b22",
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1"
+    },
+    {
+      "trial": "upstream-scan24-01",
+      "scene": "scan24",
+      "preset": "DPE-MVS",
+      "protocol": "DTU point",
+      "seconds": 369.0325776897371,
+      "points": 5295780,
+      "scores": {
+        "mean_d2s": 0.3108251261421387,
+        "mean_s2d": 0.36391475347456526,
+        "overall": 0.33736993980835195
+      },
+      "ply_sha256": "b83b7b4e8a3c0c973dbcd63009f08e870bed2ff7e7771decc5167db9a1295e6e",
+      "input_sha256": "0709f1cd0fa31b2f82f12e0c8590cf60049f10327ebca84355c3dc24f91478f1",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "dd7ebac8d34799e81afb72892db9d81cc736ec807630ed3598c9222a0a436596"
+    },
+    {
+      "trial": "upstream-scan24-03",
+      "scene": "scan24",
+      "preset": "DPE-MVS",
+      "protocol": "DTU point",
+      "seconds": 370.8488228023052,
+      "points": 5288761,
+      "scores": {
+        "mean_d2s": 0.31060510395248847,
+        "mean_s2d": 0.3643656573073085,
+        "overall": 0.3374853806298985
+      },
+      "ply_sha256": "18bc9f462f75d5804f5b64cb756800a693adee38b9f5e2ffd2d8ac305839bac5",
+      "input_sha256": "0709f1cd0fa31b2f82f12e0c8590cf60049f10327ebca84355c3dc24f91478f1",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "dd7ebac8d34799e81afb72892db9d81cc736ec807630ed3598c9222a0a436596"
+    },
+    {
+      "trial": "upstream-scan24-04",
+      "scene": "scan24",
+      "preset": "DPE-MVS",
+      "protocol": "DTU point",
+      "seconds": 362.101318962872,
+      "points": 5292758,
+      "scores": {
+        "mean_d2s": 0.3104609737600497,
+        "mean_s2d": 0.36413290950360444,
+        "overall": 0.3372969416318271
+      },
+      "ply_sha256": "a2e0c3c26e4637e55587181070e20d92f5da6efab42635c5d88a057cfb018b90",
+      "input_sha256": "0709f1cd0fa31b2f82f12e0c8590cf60049f10327ebca84355c3dc24f91478f1",
+      "exe_sha256": "6b0662155215825dc30debfc9ddf2abd76b7d6ad66df56fbbef4acb7cc7e01e8",
+      "evaluator_sha256": "dd7ebac8d34799e81afb72892db9d81cc736ec807630ed3598c9222a0a436596"
+    },
+    {
+      "trial": "compact43-scan24-01",
+      "scene": "scan24",
+      "preset": "compact43",
+      "protocol": "DTU point",
+      "seconds": 41.999567933380604,
+      "points": 5310032,
+      "scores": {
+        "mean_d2s": 0.3090783062736079,
+        "mean_s2d": 0.36332560609535713,
+        "overall": 0.3362019561844825
+      },
+      "ply_sha256": "a10bf86bdc8fc49b0fcfaf67ad93b15efa0e9d1340a428302cdf2a523380170b",
+      "input_sha256": "0709f1cd0fa31b2f82f12e0c8590cf60049f10327ebca84355c3dc24f91478f1",
+      "exe_sha256": "82267f015bb4f52c6b51ea82ccab405edbae0daa94fc39928f7097b7f19d6b22",
+      "evaluator_sha256": "dd7ebac8d34799e81afb72892db9d81cc736ec807630ed3598c9222a0a436596"
+    },
+    {
+      "trial": "focus1views-meadow-01",
+      "scene": "meadow",
+      "preset": "focus1",
+      "protocol": "GPU screen",
+      "selection": "minimum wall time",
+      "seconds": 0.25020703859627247,
+      "points": 14304096,
+      "scores": {
+        "1cm": [
+          0.20432481,
+          0.12160777,
+          0.15247009
+        ],
+        "2cm": [
+          0.33465769,
+          0.23036466,
+          0.27288586
+        ],
+        "5cm": [
+          0.57096858,
+          0.43862823,
+          0.49612466
+        ]
+      },
+      "ply_sha256": "a84104c9b62538e738b82e0f32af6f611d718369877072b45f31e4a467a4c183",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "abe498a722de60153dca455ae82b8e80c8d6f90700124a6ec5cc5b9b0fe16d32",
+      "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+    },
+    {
+      "trial": "m177sixty-meadow-01",
+      "scene": "meadow",
+      "preset": "fast",
+      "protocol": "GPU screen",
+      "selection": "maximum F1 at 1 cm below 1 s",
+      "seconds": 0.9674672689288855,
+      "points": 33938941,
+      "scores": {
+        "1cm": [
+          0.62898699,
+          0.69329491,
+          0.65957717
+        ],
+        "2cm": [
+          0.77079582,
+          0.86795686,
+          0.81649602
+        ],
+        "5cm": [
+          0.89088334,
+          0.94441457,
+          0.91686827
+        ]
+      },
+      "ply_sha256": "a13a35f6735ee0f4b3a303727c4a71a8e1b8d925a165a7826dbfe745c673376b",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "5be5672d92aaa08157c3a1bffa13e1c23bdc7d3e86458d452fc78b17a7366979",
+      "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+    },
+    {
+      "trial": "r148early-meadow-01",
+      "scene": "meadow",
+      "preset": "early",
+      "protocol": "GPU screen",
+      "selection": "maximum F1 at 2 cm below 1 s",
+      "seconds": 0.9582206904888153,
+      "points": 18946340,
+      "scores": {
+        "1cm": [
+          0.66092249,
+          0.63687054,
+          0.64867364
+        ],
+        "2cm": [
+          0.80022389,
+          0.84719646,
+          0.82304051
+        ],
+        "5cm": [
+          0.90798626,
+          0.94388358,
+          0.925587
+        ]
+      },
+      "ply_sha256": "0207aef944e71394a1779fbdb9b450d76e8b67f44f2fbda702685b6d44bad472",
+      "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
+      "exe_sha256": "7afad40d5586a8142b706d87d57b30485d1d8c72b4b645e3604fbf4294096914",
+      "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+    },
+    {
+      "trial": "focus2rel-pipes-01",
+      "scene": "pipes",
+      "preset": "focus2",
+      "protocol": "GPU screen",
+      "selection": "minimum wall time",
+      "seconds": 0.24855893477797508,
+      "points": 15395796,
+      "scores": {
+        "1cm": [
+          0.42581404,
+          0.10730465,
+          0.17141333
+        ],
+        "2cm": [
+          0.55839126,
+          0.17990207,
+          0.27212962
+        ],
+        "5cm": [
+          0.70708498,
+          0.33288138,
+          0.45265968
+        ]
+      },
+      "ply_sha256": "a912b202b90b1e441dc3c61e1cce710d63c3cac8a9e322e82a1891bacb573fc0",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "6e88829e1d3f34a937f7fb8011d657bc78a5f3d3ef5b6d3615662fa01e8adba2",
+      "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+    },
+    {
+      "trial": "a31loose-pipes-01",
+      "scene": "pipes",
+      "preset": "support",
+      "protocol": "GPU screen",
+      "selection": "maximum F1 at 1 cm below 1 s",
+      "seconds": 0.7530596684664488,
+      "points": 83037541,
+      "scores": {
+        "1cm": [
+          0.92009208,
+          0.80511809,
+          0.85877395
+        ],
+        "2cm": [
+          0.96642256,
+          0.8786965,
+          0.92047406
+        ],
+        "5cm": [
+          0.98726864,
+          0.95229691,
+          0.96946749
+        ]
+      },
+      "ply_sha256": "dd924405d9c2fbc2ec13bf103a7b9c77c6b50cb1a3ab0e249108a929124b6b95",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "5ee768a6e938146b838519add3011afb69249bd9524b885481dcd9101bb3e812",
+      "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+    },
+    {
+      "trial": "f64mid-pipes-01",
+      "scene": "pipes",
+      "preset": "mid",
+      "protocol": "GPU screen",
+      "selection": "maximum F1 at 2 cm below 1 s",
+      "seconds": 0.9994158130139112,
+      "points": 41486607,
+      "scores": {
+        "1cm": [
+          0.86565035,
+          0.77998019,
+          0.82058531
+        ],
+        "2cm": [
+          0.9549082,
+          0.89290549,
+          0.9228666
+        ],
+        "5cm": [
+          0.98258693,
+          0.95852991,
+          0.97040935
+        ]
+      },
+      "ply_sha256": "4acffd6a7c7636600e6d3db0b741dec89e1ea0685a39b3c7b0603e9a7876e9db",
+      "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
+      "exe_sha256": "d699fa60c25d8b580c620787a0be1eda154f39c0aa76435b2a143737d0838349",
+      "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+    }
+  ]
+}
