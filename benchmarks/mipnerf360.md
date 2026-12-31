@@ -4,28 +4,45 @@ InstantMVS reconstructed six [Mip-NeRF 360](https://jonbarron.info/mipnerf360/) 
 
 ## Timing
 
-InstantMVS averaged **0.448 s** per scene for the pipeline and **0.502 s** from process launch to exit. On the four scenes that both projects report at 780 × 520, mean pipeline time was **0.493 s for InstantMVS** and **0.799 s for FlashMVS**. Both projects used a single RTX 5090 and saved point clouds without separate depth maps.
+On one RTX 5090, InstantMVS averaged **0.448 s** per scene for the pipeline and **0.502 s** from launch to exit. We measured InstantMVS locally and used the published results for FlashMVS and WishMVS.
 
-| Scene | Views | InstantMVS pipeline | FlashMVS pipeline | InstantMVS fresh process | FlashMVS fresh process |
-|:---|---:|---:|---:|---:|---:|
-| Garden | 185 | **0.357 s** | — | **0.409 s** | — |
-| Bicycle | 194 | **0.360 s** | — | **0.413 s** | — |
-| Counter | 240 | **0.427 s** | 0.712 s | **0.485 s** | 0.947 s |
-| Kitchen | 279 | **0.486 s** | 0.887 s | **0.541 s** | 1.112 s |
-| Bonsai | 292 | **0.530 s** | 0.825 s | **0.582 s** | 1.055 s |
-| Room | 311 | **0.527 s** | 0.769 s | **0.581 s** | 0.996 s |
-| **Mean, four shared scenes** | | **0.493 s** | 0.799 s | **0.547 s** | 1.027 s |
-| **Mean, all six scenes** | | **0.448 s** | — | **0.502 s** | — |
+### Point cloud reconstruction
 
-Each cell gives the median of three runs. Means give each scene equal weight and use unrounded medians. A dash indicates that the cited benchmark does not report that scene.
+InstantMVS and FlashMVS report pipeline times on an RTX 5090. WishMVS reports warm runs at a lower resolution on an RTX 4090. The [timing protocols](#what-the-timers-include) also differ in view selection and disk synchronization.
+
+| Scene | Views | InstantMVS pipeline<br>RTX 5090 · 780 px | [FlashMVS pipeline](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/README.md#L40-L51)<br>RTX 5090 · 780 px | [WishMVS warm](https://github.com/weiyixue999/WishMVS/blob/77ecd109cc488742a0f475182fc26c520a0d4a34/README.md#L34-L51)<br>RTX 4090 · 512 px |
+|:---|---:|---:|---:|---:|
+| Garden | 185 | 0.357 s | — | 0.617 s |
+| Bicycle | 194 | 0.360 s | — | 0.638 s |
+| Counter | 240 | 0.427 s | 0.712 s | 0.933 s |
+| Kitchen | 279 | 0.486 s | 0.887 s | 0.946 s |
+| Bonsai | 292 | 0.530 s | 0.825 s | 1.467 s |
+| Room | 311 | 0.527 s | 0.769 s | 1.117 s |
+
+Each row shows the median of three runs for InstantMVS and FlashMVS and five warm runs for WishMVS. A dash marks a scene missing from the corresponding report. On the four shared scenes at 780 × 520, the mean pipeline times were 0.493 s for InstantMVS and 0.799 s for FlashMVS.
+
+### Process launch to exit
+
+These times include startup and shutdown. Each mean gives equal weight to the unrounded scene medians.
+
+| Scene | InstantMVS | FlashMVS |
+|:---|---:|---:|
+| Garden | 0.409 s | — |
+| Bicycle | 0.413 s | — |
+| Counter | 0.485 s | 0.947 s |
+| Kitchen | 0.541 s | 1.112 s |
+| Bonsai | 0.582 s | 1.055 s |
+| Room | 0.581 s | 0.996 s |
+| Mean, four shared scenes | 0.547 s | 1.027 s |
+| Mean, all six scenes | 0.502 s | — |
 
 ### What the timers include
 
 - **InstantMVS.** We warmed the file cache and excluded one Garden warm-up. We rotated the scene order over three rounds and started a new solver process for each run. No other compute jobs were active on the GPU. The pipeline timer starts before reading cameras and images and stops after writing the fused PLY to a RAM disk (`/dev/shm`) without `fsync`. The fresh-process timer also includes startup and shutdown. Camera estimation, image resizing, view pairing, evaluation and visualization happen outside both timers.
-- **FlashMVS.** We used the published [`cloud_only` medians](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/timings.json) for the `precision` preset. Its [timing protocol](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/README.md#L40-L51) includes loading the sparse model, selecting views and synchronizing output to disk. The fresh-process column includes Python and CUDA startup. The [FlashMVS homepage](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/README.md#L81-L92) reports a separate run that also saves depth maps.
-- **WishMVS.** The [homepage comparison](../README.md#mip-nerf-360) uses [published medians](https://github.com/weiyixue999/WishMVS/blob/77ecd109cc488742a0f475182fc26c520a0d4a34/benchmarks/data/mipnerf360.csv) from five warm runs per scene on an RTX 4090 at 512 px. [WishMVS](https://github.com/weiyixue999/WishMVS/blob/77ecd109cc488742a0f475182fc26c520a0d4a34/README.md#L34-L51) holds out 15% of sparse tracks and includes disk synchronization.
+- **FlashMVS.** We used the published [`cloud_only` medians](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/timings.json) for the `precision` preset. Its [timing protocol](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/README.md#L40-L51) includes loading the sparse model, selecting views and synchronizing output to disk. The process times include Python and CUDA startup. The [FlashMVS homepage](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/README.md#L81-L92) reports a separate run that also saves depth maps.
+- **WishMVS.** We used the [published medians](https://github.com/weiyixue999/WishMVS/blob/77ecd109cc488742a0f475182fc26c520a0d4a34/benchmarks/data/mipnerf360.csv) from five warm runs per scene on an RTX 4090 at 512 px. [WishMVS](https://github.com/weiyixue999/WishMVS/blob/77ecd109cc488742a0f475182fc26c520a0d4a34/README.md#L34-L51) holds out 15% of sparse tracks and includes disk synchronization.
 
-The [per-run CSV](mipnerf360.csv) contains all 18 timed runs. Every output matched the SHA-256 digest of the corresponding release point cloud in the coverage table below. We used separate reconstruction settings for the [Kitchen animation](../docs/kitchen.webp) and [Garden preview](#garden-preview).
+The [per-run CSV](mipnerf360.csv) contains all 18 timed runs. All three runs of each scene produced identical point cloud hashes. We used separate reconstruction settings for the [Kitchen animation](../docs/kitchen.webp) and [Garden preview](#garden-preview).
 
 ## Sparse coverage at 1% of depth
 

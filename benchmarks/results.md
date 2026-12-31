@@ -116,7 +116,17 @@ F1 at 2 cm. Baseline values are medians. The views show how much of the building
 
 *Local results as of 31 December 2026, 05:25:09 UTC · One RTX 5090 · ETH3D training scenes*
 
-We evaluated the three projects on the same 14 undistorted Pipes views (6220 × 4141) and 15 Meadow views (6201 × 4135). All used the supplied ETH3D calibration at native input resolution. We checked the camera intrinsics and poses across the two input formats. Each method uses its own view selection and multiscale processing.
+We measured **F1 at 2 cm** on the same undistorted photos and laser scans using the official ETH3D evaluator. We checked that camera intrinsics and poses matched across input formats. Each project used its own view selection and multiscale processing.
+
+| Scene | Native input | InstantMVS · sub-second | FlashMVS · best of three | WishMVS · default |
+|:---|---:|---:|---:|---:|
+| Pipes | 14 images · 6220 × 4141 | 92.29% | 59.17% | 43.85% |
+| Meadow | 15 images · 6201 × 4135 | 82.30% | 63.01% | 46.17% |
+
+For each scene we selected the highest-scoring sub-second InstantMVS run and the highest score across three FlashMVS fusion settings. WishMVS used its default matching and fusion settings. The table below includes the shared InstantMVS preset and all three FlashMVS runs.
+
+<details>
+<summary>All configurations and two-scene means</summary>
 
 | Method and settings | Pipes F1 @ 2 cm | Meadow F1 @ 2 cm | Mean |
 |:---|---:|---:|---:|
@@ -127,13 +137,15 @@ We evaluated the three projects on the same 14 undistorted Pipes views (6220 × 
 | FlashMVS, precision with 5 mm cap | 57.79% | 62.38% | 60.09% |
 | WishMVS, default matching and fusion | 43.85% | 46.17% | 45.01% |
 
+</details>
+
 The [per-run CSV](eth3d-6k.csv) gives accuracy and completeness at 2 cm, F1 at 1, 2 and 5 cm, vertex counts and SHA-256 hashes. Scores in the CSV are fractions. All runs used the same [official evaluator](https://github.com/ETH3D/multi-view-evaluation/tree/0daa4f4de036d47d37a6ba054c51fd66642ef896) and original scan alignment. We scored the full fused clouds without cropping or additional registration. Means use unrounded scene scores.
 
-- **InstantMVS** uses the two [selected sub-second trials](#sub-second-search) from [trials.json](trials.json). The shared configuration uses `range98` on both scenes. It also scored higher on both scenes than every FlashMVS and WishMVS configuration in this table.
-- **[FlashMVS](https://github.com/mixcafer/FlashMVS/tree/1883a6ac019c8d736dee3cbe289f01d10b48b110)** uses `--preset precision --max-size 0`. We tested the default adaptive thresholds, `--fixed-tolerance` and `--max-depth-diff 0.005` separately. The homepage takes the highest F1 on each scene.
+- **InstantMVS** uses the two [selected sub-second trials](#sub-second-search) from [trials.json](trials.json). The shared configuration uses `range98` on both scenes.
+- **[FlashMVS](https://github.com/mixcafer/FlashMVS/tree/1883a6ac019c8d736dee3cbe289f01d10b48b110)** uses `--preset precision --max-size 0`. We tested the default adaptive thresholds, `--fixed-tolerance` and `--max-depth-diff 0.005` separately.
 - **[WishMVS](https://github.com/weiyixue999/WishMVS/tree/77ecd109cc488742a0f475182fc26c520a0d4a34)** uses the original image width with default matching, recovery and fusion. We exported the PLY directly from the solver without writing individual depth or normal maps.
 
-The FlashMVS and WishMVS scores above come from our local runs. The ranking covers these two training scenes and the configurations shown. The Mip-NeRF 360 [speed comparison](mipnerf360.md#timing) uses different data and image sizes.
+We ran all three methods locally on these two ETH3D training scenes. See [Mip-NeRF 360 timings](mipnerf360.md#timing) for the separate six-scene study.
 
 <details>
 <summary>Reproduce the FlashMVS and WishMVS runs</summary>

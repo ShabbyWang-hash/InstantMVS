@@ -37,7 +37,7 @@ Both methods used the same calibrated images and the [official ETH3D evaluator](
 
 System optimizations alone sped up the [original DPE-MVS pipeline](benchmarks/results.md#original-pipeline) **6.06–7.54×** across four ETH3D scenes, with a mean absolute change of **0.08 percentage points** in F1 at 2 cm.
 
-[Same settings on both scenes (~1.1 s)](benchmarks/results.md#6k-reconstruction) · [Reproduce the ETH3D results](benchmarks/README.md)
+[Same settings on both scenes (~1.1 s)](benchmarks/results.md#6k-reconstruction) · [Reproduce the ETH3D results](benchmarks/README.md) · [Method comparisons](benchmarks/results.md#native-6k-comparison)
 
 ## Mip-NeRF 360
 
