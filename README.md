@@ -58,6 +58,9 @@ Times are medians of three runs per scene. For [sparse coverage](benchmarks/mipn
 
 ## Citation
 
+<details>
+<summary>BibTeX</summary>
+
 If you use InstantMVS in your research, please cite the software with this BibTeX entry.
 
 ```bibtex
@@ -69,6 +72,8 @@ If you use InstantMVS in your research, please cite the software with this BibTe
   url     = {https://github.com/ShabbyWang-hash/InstantMVS}
 }
 ```
+
+</details>
 
 ## Contact
 
