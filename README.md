@@ -37,13 +37,24 @@ Both methods used the same calibrated images and the [official ETH3D evaluator](
 
 System optimizations alone sped up the [original DPE-MVS pipeline](benchmarks/results.md#original-pipeline) **6.06–7.54×** across four ETH3D scenes, with a mean absolute change of **0.08 percentage points** in F1 at 2 cm.
 
-[Same settings on both scenes (~1.1 s)](benchmarks/results.md#6k-reconstruction) · [Reproduce the ETH3D results](benchmarks/README.md) · [Method comparisons](benchmarks/results.md#native-6k-comparison)
+[Same settings on both scenes (~1.1 s)](benchmarks/results.md#6k-reconstruction) · [Reproduce the ETH3D results](benchmarks/README.md)
 
 ## Mip-NeRF 360
 
-On a single RTX 5090, InstantMVS reconstructed six scenes with **185–311 views** each using one preset and a 780 px long edge. The average time per scene was **0.502 s** from launch to exit, including point cloud export.
+On one RTX 5090, InstantMVS averaged **0.448 s** per scene for the reconstruction pipeline and **0.502 s** from launch to exit, including point cloud export. All six scenes used [one preset](configs/range98.json) and images resized to 780 px on the long edge.
 
-[Per-scene timings and settings](benchmarks/mipnerf360.md#timing) · [All 18 runs](benchmarks/mipnerf360.csv) · [Credits](NOTICE.md)
+| Scene | Views | Pipeline | Launch to exit | Sparse coverage |
+|:---|---:|---:|---:|---:|
+| Garden | 185 | 0.357 s | 0.409 s | 94.29% |
+| Bicycle | 194 | 0.360 s | 0.413 s | 89.85% |
+| Counter | 240 | 0.427 s | 0.485 s | 97.81% |
+| Kitchen | 279 | 0.486 s | 0.541 s | 98.83% |
+| Bonsai | 292 | 0.530 s | 0.582 s | 97.96% |
+| Room | 311 | 0.527 s | 0.581 s | 96.32% |
+
+Times are medians of three runs per scene. For [sparse coverage](benchmarks/mipnerf360.md#sparse-coverage-at-1-of-depth), a held-out COLMAP point counts as covered if its nearest reconstructed point lies within 1% of its median camera depth.
+
+[Timing details](benchmarks/mipnerf360.md#what-the-timers-include) · [All 18 runs](benchmarks/mipnerf360.csv) · [Credits](NOTICE.md)
 
 ## Citation
 
