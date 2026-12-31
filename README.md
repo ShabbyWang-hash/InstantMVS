@@ -3,7 +3,7 @@
 > _InstantMVS turns **calibrated 6K images** into dense 3D point clouds **in under a second** while maintaining highly competitive geometric accuracy._<br>
 > _You can also export **depth maps** and **normal maps** for each input view._
 
-Training-free multi-view stereo on CUDA · [Quick start](docs/quick-start.md) · [Benchmarks](benchmarks/results.md) · [Citation](#citation)
+Training-free multi-view stereo on CUDA · [Quick start](docs/quick-start.md) · [Benchmarks](benchmarks/results.md) · [Citation](#citation) · [Contact](#contact)
 
 | ETH3D · Pipes | Mip-NeRF 360 · Kitchen |
 |:---:|:---:|
@@ -75,12 +75,18 @@ The RTX 5090 columns show median pipeline times for point clouds. InstantMVS wri
 
 ## Citation
 
+If you use InstantMVS in your research, please cite the software with this BibTeX entry.
+
 ```bibtex
-@misc{instantmvs2026,
-  author       = {{InstantMVS Contributors}},
-  title        = {{InstantMVS}: Training-Free Multi-View Stereo on {CUDA}},
-  year         = {2026},
-  howpublished = {GitHub repository},
-  url          = {https://github.com/ShabbyWang-hash/InstantMVS}
+@misc{wang2026instantmvs,
+  author  = {Wang, Tengkai},
+  title   = {{InstantMVS}: Training-Free Multi-View Stereo on {CUDA}},
+  year    = {2026},
+  version = {Git revision 60a406d},
+  url     = {https://github.com/ShabbyWang-hash/InstantMVS}
 }
 ```
+
+## Contact
+
+For questions or collaboration, contact Tengkai Wang at [tengkai.wang@research.uwa.edu.au](mailto:tengkai.wang@research.uwa.edu.au).
