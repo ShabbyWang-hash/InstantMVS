@@ -79,7 +79,7 @@ If you use InstantMVS in your research, please cite the software with this BibTe
 
 ```bibtex
 @misc{wang2026instantmvs,
-  author  = {Wang, Tengkai},
+  author  = {Wang, Tengkai and {Astra 6.3}},
   title   = {{InstantMVS}: Training-Free Multi-View Stereo on {CUDA}},
   year    = {2026},
   version = {Git revision 60a406d},
