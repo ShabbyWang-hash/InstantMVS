@@ -9,7 +9,7 @@
 | ![Camera moving around the pipes as a color sweep reveals depth](docs/pipes.webp) | ![Full orbit around the toy bulldozer on the kitchen table](docs/kitchen.webp) |
 | **0.9994 s** · Color and depth | **279 views** · [Object crop](benchmarks/mipnerf360.md) |
 
-[![Garden from 185 views, showing the fused point cloud, inverse depth and camera normals](docs/garden.jpg)](benchmarks/mipnerf360.md#garden-preview)
+[![A 360-degree orbit of Garden with synchronized point cloud, depth and camera normals](docs/garden.webp)](benchmarks/mipnerf360.md#garden-preview)
 
 ## 1. Sub-second reconstruction
 

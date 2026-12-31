@@ -42,7 +42,15 @@ The 360° orbit uses the [published Kitchen tabletop frame and crop](https://git
 
 ## Garden preview
 
-[Open the full image](../docs/garden.jpg). We used the same Garden view as the [WishMVS example](https://github.com/weiyixue999/WishMVS/tree/77ecd109cc488742a0f475182fc26c520a0d4a34#result). All three panels come from one InstantMVS reconstruction of 185 images at 780 × 506. View 55 in our input order is `DSC08011.JPG`.
+[Watch the 360° orbit](../docs/garden.webp) · [Inspect a single camera at full resolution](../docs/garden.jpg)
+
+The 10-second animation moves a virtual camera around the table. All panels use the same projection. The left panel draws only the original 5,003,339 fused vertices. The center panel shows inverse camera depth on a fixed color scale. The right panel rotates normals from the source planes into the moving camera frame.
+
+For the depth and normal panels, we reproject nearby cameras’ pre-fusion estimates at samples missed by the cloud. We combine estimates that agree in depth and average normals locally at similar depths for display. These rendering steps leave the point cloud and coverage scores unchanged.
+
+### Single camera
+
+We used the same Garden view as the [WishMVS example](https://github.com/weiyixue999/WishMVS/tree/77ecd109cc488742a0f475182fc26c520a0d4a34#result). All three panels come from one InstantMVS reconstruction of 185 images at 780 × 506. View 55 in our input order is `DSC08011.JPG`.
 
 - **Point cloud** projects 5,003,339 fused vertices with their stored colors. It uses a depth buffer, a 1.25-pixel radius and 2× supersampling along each axis.
 - **Depth** displays inverse camera Z from the finest pre-fusion plane estimates. We map the 1st to 99th percentiles to the Turbo palette. Warmer colors are closer. Raw depths use the input SfM coordinate scale.
