@@ -59,6 +59,27 @@ On **DTU Scan 24** (49 images, 1554 × 1162), the mean bidirectional point dista
 
 The mean absolute difference in F1 at 2 cm uses the unrounded scene scores. The four absolute differences were 0.09245, 0.00810, 0.20485 and 0.02040 percentage points in table order. Their mean is 0.08145 percentage points. Speedups use unrounded baseline medians divided by individual trial times.
 
+## Point cloud rendering
+
+The side-by-side images on the [homepage](../README.md) use the same calibrated camera and rasterizer for each pair. We regenerated the two InstantMVS point clouds using the original inputs, binaries and arguments. The SHA-256 values of all four PLY files matched their [trial records](trials.json). The times in the comparison use the upstream medians and the original InstantMVS runs. Rendering is outside the timers.
+
+| ETH3D scene | Camera | DPE-MVS trial | InstantMVS trial |
+|---|---:|---|---|
+| Pipes | 1 | `upstream-pipes-02` | `f64mid-pipes-01` |
+| Meadow | 5 | `upstream-meadow-02` | `r148early-meadow-01` |
+
+The [renderer](render.cpp) projects the stored XYZ coordinates and vertex colors to a 1152 × 768 image. It uses round points with a 1.5-pixel diameter, a nearest-depth buffer and 2× supersampling along each axis. Uncovered pixels retain the background color. To render a pair, run the appropriate command once on each solver's cloud and change the output name.
+
+```bash
+g++ -std=c++17 -O3 benchmarks/render.cpp $(pkg-config --cflags --libs opencv4) -o render
+./render pipes.ply /path/to/pipes/cams/00000001_cam.txt 6220 4141 pipes.jpg
+./render meadow.ply /path/to/meadow/cams/00000005_cam.txt 6201 4135 meadow.jpg
+```
+
+### Animated point clouds
+
+The Pipes animation uses the same `f64mid-pipes-01` cloud as the still comparison. A moving camera and a color sweep reveal depth in the reference camera frame. The depth colors incorporate vertex brightness and local depth shading. The [Kitchen orbit](mipnerf360.md) uses a separate reconstruction with stricter fusion. Both animations render the measured vertices with a depth buffer and supersampling.
+
 ## Additional visual comparisons
 
 ### Under one second

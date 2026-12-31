@@ -4,6 +4,11 @@
 
 [Quick start](docs/quick-start.md) · [Benchmark details](benchmarks/results.md) · [Trial records](benchmarks/trials.json)
 
+| ETH3D · Pipes | Mip-NeRF 360 · Kitchen |
+|:---:|:---:|
+| ![Camera moving around the pipes as a color sweep reveals depth](docs/pipes.webp) | ![Full orbit around the toy bulldozer on the kitchen table](docs/kitchen.webp) |
+| **0.9994 s** · Color and depth | **279 views** · [Object crop](benchmarks/mipnerf360.md) |
+
 ## 1. Sub-second reconstruction
 
 The best run under one second on each ETH3D scene, scored with our [approximate GPU evaluator](benchmarks/results.md#sub-second-search).
@@ -15,14 +20,19 @@ The best run under one second on each ETH3D scene, scored with our [approximate 
 
 Time includes loading the images, matching, fusion and writing the colored point cloud.
 
-**Same camera, same rendering settings.** The comparisons below show a separate sub-second run with one configuration on both scenes.
+<details>
+<summary>Compare DPE-MVS and InstantMVS from the same viewpoints</summary>
 
 | DPE-MVS | InstantMVS |
 |:---:|:---:|
-| ![DPE-MVS point cloud of Pipes](docs/pipes-upstream-1.jpg) | ![InstantMVS point cloud of Pipes](docs/pipes-fan45-1.jpg) |
-| Pipes · 1,030.39 s | **Pipes · 0.9748 s** |
-| ![DPE-MVS point cloud of Meadow](docs/meadow-upstream-5.jpg) | ![InstantMVS point cloud of Meadow](docs/meadow-fan45-5.jpg) |
-| Meadow · 1,520.79 s | **Meadow · 0.9651 s** |
+| ![DPE-MVS point cloud of Pipes](docs/pipes-dpe.jpg) | ![InstantMVS point cloud of Pipes](docs/pipes-instant.jpg) |
+| Pipes · 1,030.39 s | **Pipes · 0.9994 s** |
+| ![DPE-MVS point cloud of Meadow](docs/meadow-dpe.jpg) | ![InstantMVS point cloud of Meadow](docs/meadow-instant.jpg) |
+| Meadow · 1,520.79 s | **Meadow · 0.9582 s** |
+
+Each pair shows the two point clouds with [identical cameras and rendering settings](benchmarks/results.md#point-cloud-rendering).
+
+</details>
 
 ## 2. High-quality reconstruction in ~1.1 seconds
 
