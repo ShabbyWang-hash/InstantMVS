@@ -41,7 +41,7 @@ The CLI uses the preset you choose. It never looks up the scene name to select a
 
 | Goal | Preset | Notes |
 |---|---|---|
-| Sub-second reconstruction | `mid` or `early` | The headline GPU search results use `mid` for Pipes and `early` for Meadow. |
+| Sub-second reconstruction | `mid` or `early` | The sub-second ETH3D results use `mid` for Pipes and `early` for Meadow. |
 | Quality around one second | `range98` | The same configuration was evaluated on both scenes with the official ETH3D evaluator. |
 | Original DPE-MVS pipeline | `compact43` | Retains the multiscale matching and fusion stages. |
 

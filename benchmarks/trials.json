@@ -885,31 +885,53 @@
       "trial": "r148early-meadow-01",
       "scene": "meadow",
       "preset": "early",
-      "protocol": "GPU screen",
-      "selection": "maximum F1 at 2 cm below 1 s",
+      "protocol": "ETH3D official evaluator",
+      "selection": "highest GPU screen F1 at 2 cm below 1 s, rescored with ETH3D",
       "seconds": 0.9582206904888153,
       "points": 18946340,
       "scores": {
         "1cm": [
-          0.66092249,
-          0.63687054,
-          0.64867364
+          0.660924,
+          0.636874,
+          0.648676
         ],
         "2cm": [
-          0.80022389,
-          0.84719646,
-          0.82304051
+          0.800224,
+          0.847196,
+          0.82304
         ],
         "5cm": [
-          0.90798626,
-          0.94388358,
-          0.925587
+          0.907987,
+          0.943884,
+          0.925588
         ]
       },
       "ply_sha256": "0207aef944e71394a1779fbdb9b450d76e8b67f44f2fbda702685b6d44bad472",
       "input_sha256": "bcd85c190cd0a165e97b45c545c167c6acb9870fe3d493c5f13ff06260dc2ea4",
       "exe_sha256": "7afad40d5586a8142b706d87d57b30485d1d8c72b4b645e3604fbf4294096914",
-      "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1",
+      "gpu_screen": {
+        "protocol": "GPU screen",
+        "selection": "maximum F1 at 2 cm below 1 s",
+        "scores": {
+          "1cm": [
+            0.66092249,
+            0.63687054,
+            0.64867364
+          ],
+          "2cm": [
+            0.80022389,
+            0.84719646,
+            0.82304051
+          ],
+          "5cm": [
+            0.90798626,
+            0.94388358,
+            0.925587
+          ]
+        },
+        "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+      }
     },
     {
       "trial": "focus2rel-pipes-01",
@@ -975,31 +997,53 @@
       "trial": "f64mid-pipes-01",
       "scene": "pipes",
       "preset": "mid",
-      "protocol": "GPU screen",
-      "selection": "maximum F1 at 2 cm below 1 s",
+      "protocol": "ETH3D official evaluator",
+      "selection": "highest GPU screen F1 at 2 cm below 1 s, rescored with ETH3D",
       "seconds": 0.9994158130139112,
       "points": 41486607,
       "scores": {
         "1cm": [
-          0.86565035,
-          0.77998019,
-          0.82058531
+          0.865652,
+          0.77998,
+          0.820586
         ],
         "2cm": [
-          0.9549082,
-          0.89290549,
-          0.9228666
+          0.954908,
+          0.892905,
+          0.922867
         ],
         "5cm": [
-          0.98258693,
-          0.95852991,
-          0.97040935
+          0.982587,
+          0.95853,
+          0.970409
         ]
       },
       "ply_sha256": "4acffd6a7c7636600e6d3db0b741dec89e1ea0685a39b3c7b0603e9a7876e9db",
       "input_sha256": "f294cb4652eb6c7dd5cd9c9962ada8c34f1f149b8460f3133f4ce4c7038a47f1",
       "exe_sha256": "d699fa60c25d8b580c620787a0be1eda154f39c0aa76435b2a143737d0838349",
-      "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+      "evaluator_sha256": "61749e883c86360f70f1edad8a6d63fd209a0774bc345d183b261ff00cafe8e1",
+      "gpu_screen": {
+        "protocol": "GPU screen",
+        "selection": "maximum F1 at 2 cm below 1 s",
+        "scores": {
+          "1cm": [
+            0.86565035,
+            0.77998019,
+            0.82058531
+          ],
+          "2cm": [
+            0.9549082,
+            0.89290549,
+            0.9228666
+          ],
+          "5cm": [
+            0.98258693,
+            0.95852991,
+            0.97040935
+          ]
+        },
+        "evaluator_sha256": "5e2c2fe1fc3ea615e1213f1d0a3654b36eeb26da374b5e9036166b6d14460552"
+      }
     }
   ]
 }

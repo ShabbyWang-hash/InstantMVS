@@ -42,7 +42,7 @@ build/screen trial-01/DPE/DPE.ply "$GT"
 
 ## Reading the numbers
 
-Each InstantMVS row is an observed run. The development search and local ETH3D evaluation cover different sets of trials. The best value is selected separately within each set, scene and tolerance. The archive contains the reported runs and baseline repeats, not the entire development search. A successful run under one second does not establish a latency guarantee.
+Each InstantMVS row is an observed run. We selected the two sub-second runs on the development scenes using the GPU evaluator at 2 cm. We also scored both selected point clouds with the official ETH3D evaluator. In those two entries, `scores` contains the official results and `gpu_screen.scores` preserves the search values. The archive contains the reported runs and baseline repeats, not the entire development search. A successful run under one second does not establish a latency guarantee.
 
 The baseline uses the original DPE-MVS release options, including diagnostic writes, with a build targeting SM 120. The elapsed wall time includes process and CUDA initialization, decode, matching, fusion and file output. Disk persistence after process exit and evaluation are excluded. A stable sample of other GPU allocations does not ensure an idle GPU.
 

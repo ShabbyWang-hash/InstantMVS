@@ -35,18 +35,18 @@
 <rect x="189" y="340" width="89.922" height="14" rx="4" fill="#087d76"/>
 <text x="475" y="354" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">45.42%</text>
 <text x="586" y="354" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.3066 s</text>
-<rect x="46" y="377" width="540.000" height="1" rx="0" fill="#dfe6f2"/>
-<text x="46" y="400" font-size="14" font-weight="700" fill="#6046ba" text-anchor="start">GPU SCREEN   /   APPROXIMATE</text>
-<text x="46" y="430" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Minimum time</text>
-<rect x="189" y="416" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
-<rect x="189" y="416" width="54.031" height="14" rx="4" fill="#6046ba"/>
-<text x="475" y="430" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">27.29%</text>
-<text x="586" y="430" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.2502 s</text>
-<text x="46" y="472" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Best under 1 s</text>
+<text x="46" y="396" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Best under 1 s</text>
+<rect x="189" y="382" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="189" y="382" width="162.962" height="14" rx="4" fill="#087d76"/>
+<text x="475" y="396" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">82.30%</text>
+<text x="586" y="396" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.9582 s</text>
+<rect x="46" y="419" width="540.000" height="1" rx="0" fill="#dfe6f2"/>
+<text x="46" y="442" font-size="14" font-weight="700" fill="#6046ba" text-anchor="start">GPU SCREEN   /   APPROXIMATE</text>
+<text x="46" y="472" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Minimum time</text>
 <rect x="189" y="458" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
-<rect x="189" y="458" width="162.962" height="14" rx="4" fill="#6046ba"/>
-<text x="475" y="472" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">82.30%</text>
-<text x="586" y="472" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.9582 s</text>
+<rect x="189" y="458" width="54.031" height="14" rx="4" fill="#6046ba"/>
+<text x="475" y="472" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">27.29%</text>
+<text x="586" y="472" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.2502 s</text>
 <rect x="630" y="70" width="586.000" height="440" rx="12" fill="#ffffff"/>
 <text x="652" y="110" font-size="25" font-weight="700" fill="#142943" text-anchor="start">Pipes</text>
 <text x="1192" y="108" font-size="17" font-weight="400" fill="#50617a" text-anchor="end">14 views   ·   6220 × 4141</text>
@@ -78,17 +78,17 @@
 <rect x="795" y="340" width="80.163" height="14" rx="4" fill="#087d76"/>
 <text x="1081" y="354" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">40.49%</text>
 <text x="1192" y="354" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.3152 s</text>
-<rect x="652" y="377" width="540.000" height="1" rx="0" fill="#dfe6f2"/>
-<text x="652" y="400" font-size="14" font-weight="700" fill="#6046ba" text-anchor="start">GPU SCREEN   /   APPROXIMATE</text>
-<text x="652" y="430" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Minimum time</text>
-<rect x="795" y="416" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
-<rect x="795" y="416" width="53.882" height="14" rx="4" fill="#6046ba"/>
-<text x="1081" y="430" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">27.21%</text>
-<text x="1192" y="430" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.2486 s</text>
-<text x="652" y="472" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Best under 1 s</text>
+<text x="652" y="396" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Best under 1 s</text>
+<rect x="795" y="382" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
+<rect x="795" y="382" width="182.728" height="14" rx="4" fill="#087d76"/>
+<text x="1081" y="396" font-size="17" font-weight="700" fill="#087d76" text-anchor="end">92.29%</text>
+<text x="1192" y="396" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.9994 s</text>
+<rect x="652" y="419" width="540.000" height="1" rx="0" fill="#dfe6f2"/>
+<text x="652" y="442" font-size="14" font-weight="700" fill="#6046ba" text-anchor="start">GPU SCREEN   /   APPROXIMATE</text>
+<text x="652" y="472" font-size="16" font-weight="600" fill="#142943" text-anchor="start">Minimum time</text>
 <rect x="795" y="458" width="198.000" height="14" rx="4" fill="#eaf0f6"/>
-<rect x="795" y="458" width="182.728" height="14" rx="4" fill="#6046ba"/>
-<text x="1081" y="472" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">92.29%</text>
-<text x="1192" y="472" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.9994 s</text>
-<text x="34" y="548" font-size="18" font-weight="400" fill="#435d77" text-anchor="start">Top five rows use the ETH3D evaluator. The GPU screen is a separate search on the same images.</text>
+<rect x="795" y="458" width="53.882" height="14" rx="4" fill="#6046ba"/>
+<text x="1081" y="472" font-size="17" font-weight="700" fill="#6046ba" text-anchor="end">27.21%</text>
+<text x="1192" y="472" font-size="16" font-weight="400" fill="#253a53" text-anchor="end">0.2486 s</text>
+<text x="34" y="548" font-size="18" font-weight="400" fill="#435d77" text-anchor="start">The first six rows use the official ETH3D evaluator. The last row uses the approximate GPU evaluator.</text>
 </g></svg>

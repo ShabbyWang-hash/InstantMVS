@@ -2,19 +2,24 @@
 
 [Quick start](../docs/quick-start.md) · [Run the evaluators](README.md) · [Trial data](trials.json) · [Configuration files](../configs)
 
-## How to read the results
+## 6K reconstruction
 
-The three headline results answer different questions. The sub-second search selects the highest F1 at 2 cm below one second for each scene. The shared configuration measures quality at roughly one second with one setting for both scenes. The original-pipeline comparison holds the DPE-MVS stages fixed and measures engineering speedups.
+We ran both methods on the same calibrated images on one RTX 5090. The [official ETH3D evaluator](https://github.com/ETH3D/multi-view-evaluation/tree/0daa4f4de036d47d37a6ba054c51fd66642ef896) scored the original and accelerated point clouds against the same laser scans. All F1 scores in this table use a 2 cm tolerance.
 
-| Result | Pipes | Meadow | Evaluation |
-|---|---|---|---|
-| Best sub-second F1 at 2 cm | `mid` | `early` | Approximate GPU evaluator |
-| Shared configuration | `range98` | `range98` | Official ETH3D evaluator |
-| Original pipeline | `compact43` | `compact43` | Official ETH3D evaluator |
+| Scene | Method | Time | Speedup | F1 | Change from DPE-MVS |
+|:---|:---|---:|---:|---:|---:|
+| Pipes | DPE-MVS | 1,030.39 s | 1× | 90.29% | — |
+| | InstantMVS · `mid` | **0.9994 s** | **1,031×** | **92.29%** | +1.99 pp |
+| | Shared configuration · `range98` | 1.036 s | 994× | 90.35% | +0.06 pp |
+| Meadow | DPE-MVS | 1,520.79 s | 1× | 83.35% | — |
+| | InstantMVS · `early` | **0.9582 s** | **1,587×** | **82.30%** | −1.04 pp |
+| | Shared configuration · `range98` | 1.122 s | 1,355× | 81.96% | −1.39 pp |
+
+Speedups and percentage-point changes use unrounded values. The baseline is the median of four runs per scene. For InstantMVS we report individual runs. The shared configuration uses the same settings for both scenes. The sub-second runs use different settings selected on each scene.
 
 ## Sub-second search
 
-The development search used a separate, approximate GPU scoring pass. These candidates still need scoring with the ETH3D evaluator. We include them so the fastest high-scoring runs can be reproduced.
+We ranked candidates with the [approximate GPU evaluator](screen). We then scored the two selected 2 cm runs with the official ETH3D evaluator. Their regenerated PLY files matched the original SHA-256 hashes. The [trial records](trials.json) keep the original times, official scores and separate `gpu_screen` scores for the same two files. The following table shows the search scores only.
 
 | Goal | Scene | Preset | Wall (s) ↓ | F1 @ 1 cm ↑ | F1 @ 2 cm ↑ | Scoring |
 |---|---|---|---:|---:|---:|---|
@@ -35,9 +40,11 @@ Full-resolution ETH3D inputs on a single NVIDIA GeForce RTX 5090. Meadow has 15 
 | | Pipes | `focus2` | **0.2486** | 17.14 | 27.21 | GPU screen |
 | Quality around 1.1 s | Meadow | `range98` | 1.1222 | 66.59 | 81.96 | ETH3D |
 | | Pipes | `range98` | 1.0361 | 82.96 | 90.35 | ETH3D |
-| Best below 1 s at 2 cm | Meadow | `triangle61` | **0.9773** | 58.62 | **79.18** | ETH3D |
+| Best below 1 s at 2 cm | Meadow | `early` | **0.9582** | 64.87 | **82.30** | ETH3D |
+| | Pipes | `mid` | **0.9994** | 82.06 | **92.29** | ETH3D |
+| Other sub-second runs | Meadow | `triangle61` | **0.9773** | 58.62 | **79.18** | ETH3D |
 | | Pipes | `fan45` | **0.9748** | 81.11 | **91.15** | ETH3D |
-| Best below 1 s at 1 cm | Meadow | `broad28` | 0.7607 | **60.39** | 76.73 | ETH3D |
+| Other sub-second runs | Meadow | `broad28` | 0.7607 | **60.39** | 76.73 | ETH3D |
 | | Pipes | `broad28` | 0.6821 | **82.15** | 89.55 | ETH3D |
 
 For the shortest runs scored with the ETH3D evaluator, `aperture3` took **0.3066 s** on Meadow (30.20 / 45.42% F1) and **0.3152 s** on Pipes (29.53 / 40.49%). The minimum-time solvers sacrifice substantial surface coverage.
@@ -84,7 +91,7 @@ The Pipes animation uses the same `f64mid-pipes-01` cloud as the still compariso
 
 ### Under one second
 
-The right column shows the **same Fan45 preset** on both scenes. Triangle61 achieved a higher 2 cm F1 on Meadow with the official evaluator. Each row uses the same camera and projection for the two point clouds.
+The right column shows the **same Fan45 preset** on both scenes. Each row uses the same camera and projection for the two point clouds.
 
 | Original DPE-MVS | InstantMVS · Fan45 |
 |:---:|:---:|
@@ -114,7 +121,7 @@ These are **different input resolutions**. FlashMVS reports 780 × 520, while In
 | FlashMVS precision, fixed fusion thresholds | 780 × 520 | 55.18% | 51.90% |
 | FlashMVS precision, default adaptive thresholds | 780 × 520 | 46.15% | 37.42% |
 | FlashMVS precision, 5 mm cap | 780 × 520 | 32.41% | 35.55% |
-| InstantMVS, best locally evaluated under 1 s at 2 cm | Native | 79.18% | 91.15% |
+| InstantMVS, best locally evaluated under 1 s at 2 cm | Native | 82.30% | 92.29% |
 | InstantMVS, Range98 | Native | 81.96% | 90.35% |
 
 FlashMVS values come from its [per-scene fusion experiments](https://github.com/mixcafer/FlashMVS/blob/1883a6ac019c8d736dee3cbe289f01d10b48b110/flashmvs/benchmarks/stock/precision/fusion.json). Our [trial records](trials.json) include accuracy and completeness. [WishMVS](https://github.com/weiyixue999/WishMVS/tree/77ecd109cc488742a0f475182fc26c520a0d4a34) reports timings on Mip-NeRF 360 with a 512 px long edge and an RTX 4090. We found no corresponding ETH3D F1 values in that report.

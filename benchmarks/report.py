@@ -34,7 +34,23 @@ for row in data["trials"]:
         for a, c, f in row["scores"].values():
             if not 0 <= f <= 1 or abs(f - 2 * a * c / (a + c)) > 0.000002:
                 sys.exit(f"Check F1 for {row['trial']}")
+    if "gpu_screen" in row:
+        screen = row["gpu_screen"]
+        if screen["protocol"] != "GPU screen" or set(screen["scores"]) != set(row["scores"]):
+            sys.exit(f"Invalid search record for {row['trial']}")
+        for a, c, f in screen["scores"].values():
+            if not 0 <= f <= 1 or abs(f - 2 * a * c / (a + c)) > 0.000002:
+                sys.exit(f"Check search F1 for {row['trial']}")
     runs[row["scene"], p].append(row)
+
+for scene, preset in [("pipes", "mid"), ("meadow", "early")]:
+    trial, = runs[scene, preset]
+    baseline = runs[scene, "DPE-MVS"]
+    if trial["protocol"] != "ETH3D official evaluator" or "gpu_screen" not in trial or not baseline:
+        sys.exit(f"Missing ETH3D comparison for {scene}")
+    for field in ("protocol", "input_sha256", "evaluator_sha256"):
+        if any(b[field] != trial[field] for b in baseline):
+            sys.exit(f"Mismatched {field} for {scene}")
 print(f"Verified {len(configs)} source manifests and {len(seen)} trial records.")
 print("Scene     Preset        Seconds    F1@1cm    F1@2cm    Overall mm   Protocol")
 for (scene, p), group in runs.items():
@@ -64,27 +80,27 @@ def chart():
         label(x+23,148,"PRESET",14,700,"#536581")
         label(x+165,148,"F1   /   0–100%",14,700,"#536581")
         label(x+560,148,"WALL TIME",14,700,"#536581","end")
-        best = "triangle61" if scene == "meadow" else "fan45"
+        other = "triangle61" if scene == "meadow" else "fan45"
         rows = [("DPE-MVS","DPE-MVS"),("Compact43","compact43"),("Range98","range98"),
-                (best.title(),best),("Aperture3","aperture3"),
-                ("Minimum time","focus1" if scene=="meadow" else "focus2"),
-                ("Best under 1 s","early" if scene=="meadow" else "mid")]
+                (other.title(),other),("Aperture3","aperture3"),
+                ("Best under 1 s","early" if scene=="meadow" else "mid"),
+                ("Minimum time","focus1" if scene=="meadow" else "focus2")]
         for i,(title,p) in enumerate(rows):
-            y = 186 + i*42 + (34 if i>=5 else 0)
+            y = 186 + i*42 + (34 if i>=6 else 0)
             r = runs[scene,p]
             f = median(a["scores"]["2cm"][2] for a in r)
             t = median(a["seconds"] for a in r)
-            color = "#6e819e" if i==0 else "#087d76" if i<5 else "#6046ba"
-            if i==5:
-                box(x+22,377,540,1,"#dfe6f2",0)
-                label(x+22,400,"GPU SCREEN   /   APPROXIMATE",14,700,color)
+            color = "#6e819e" if i==0 else "#087d76" if i<6 else "#6046ba"
+            if i==6:
+                box(x+22,419,540,1,"#dfe6f2",0)
+                label(x+22,442,"GPU SCREEN   /   APPROXIMATE",14,700,color)
             label(x+22,y,title,16,600)
             box(x+165,y-14,198,14,"#eaf0f6")
             box(x+165,y-14,198*f,14,color)
             label(x+451,y,f"{100*f+1e-9:.2f}%",17,700,color,"end")
             ts = f"{t:.4f}" if t<2 else f"{t:.2f}"
             label(x+562,y,ts+" s",16,400,"#253a53","end")
-    label(34,548,"Top five rows use the ETH3D evaluator. The GPU screen is a separate search on the same images.",18,400,"#435d77")
+    label(34,548,"The first six rows use the official ETH3D evaluator. The last row uses the approximate GPU evaluator.",18,400,"#435d77")
     svg.append("</g></svg>")
     return "\n".join(svg)+"\n"
 
